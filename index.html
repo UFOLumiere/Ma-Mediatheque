@@ -15,171 +15,173 @@ body {
     margin: 0;
     padding: 20px;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #17152d, #30204c);
     color: white;
+    background: radial-gradient(circle, #29204d, #090914);
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 1150px;
     margin: auto;
 }
 
-h1, h2 {
+h1 {
     text-align: center;
-    color: #d7b5ff;
+    color: #d0a5ff;
+    font-size: 36px;
 }
 
-h1 {
-    padding: 20px;
-    border: 2px solid #8055bd;
-    border-radius: 15px;
-    background: #211b38;
+h2 {
+    color: #d0a5ff;
+    border-bottom: 1px solid #684b91;
+    padding-bottom: 10px;
 }
 
 h3 {
-    color: #dfc5ff;
+    color: #d0a5ff;
 }
 
-.section {
-    background: #211b38;
+.panel {
+    background: #151529;
     border: 1px solid #8055bd;
     border-radius: 15px;
     padding: 20px;
     margin: 20px 0;
+    box-shadow: 0 0 15px #0005;
 }
 
-input {
+input, textarea, select {
     width: 100%;
-    padding: 12px;
-    margin: 7px 0;
-    border: 1px solid #8055bd;
-    border-radius: 8px;
-    background: #151326;
+    padding: 11px;
+    margin: 6px 0 13px;
+    border: 1px solid #7955a8;
+    border-radius: 7px;
+    background: #24213b;
     color: white;
     font-size: 15px;
 }
 
-input::placeholder {
-    color: #aaa;
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+label {
+    color: #d9c8ef;
+    font-weight: bold;
 }
 
 button {
-    padding: 11px 16px;
-    margin: 5px;
     border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #7038bb, #ad55d7);
+    padding: 11px 16px;
+    margin: 5px 3px;
+    border-radius: 7px;
     color: white;
-    font-weight: bold;
+    background: linear-gradient(90deg, #7038bb, #ad55d7);
     cursor: pointer;
+    font-size: 14px;
 }
 
 button:hover {
     filter: brightness(1.2);
 }
 
-button:disabled {
-    opacity: .5;
-    cursor: wait;
+button.danger {
+    background: #a83252;
+}
+
+button.secondary {
+    background: #51456d;
+}
+
+button.success {
+    background: #287c58;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
 }
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 12px;
 }
 
 .stat {
+    background: #24213b;
+    border: 1px solid #8055bd;
     padding: 18px;
     text-align: center;
-    background: #30234c;
     border-radius: 10px;
 }
 
 .stat strong {
     display: block;
-    font-size: 25px;
-    color: #d7b5ff;
-    margin-bottom: 5px;
+    font-size: 27px;
+    color: #d0a5ff;
+    margin-top: 8px;
 }
 
-.livre, .resultat {
-    background: #30234c;
-    border: 1px solid #8055bd;
-    border-radius: 12px;
+.book {
+    background: #24213b;
+    border: 1px solid #604783;
+    border-radius: 10px;
     padding: 15px;
     margin: 12px 0;
+}
+
+.book h3 {
+    margin-top: 0;
+}
+
+.book p {
+    color: #ddd;
     overflow-wrap: anywhere;
 }
 
-.disponible {
-    color: #75e69a;
-    font-weight: bold;
+.small {
+    color: #aaa;
+    font-size: 13px;
 }
 
-.emprunte {
-    color: #ffb36b;
-    font-weight: bold;
+.result {
+    background: #24213b;
+    border: 1px solid #684b91;
+    padding: 14px;
+    border-radius: 9px;
+    margin: 10px 0;
 }
 
-.info {
-    color: #c9b4e8;
-    font-size: 14px;
-    line-height: 1.5;
+.hidden {
+    display: none;
 }
 
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-}
-
-.danger {
-    background: #a93650;
-}
-
-#message, #messageRecherche {
-    text-align: center;
-    color: #d7b5ff;
-    margin: 12px;
-}
-
-.champ-personnalise {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 8px;
-    align-items: center;
-}
-
-.champ-personnalise button {
-    background: #a93650;
-}
-
-.couverture {
-    max-width: 85px;
-    max-height: 125px;
-    object-fit: contain;
-    float: right;
-    margin: 5px;
-}
-
-.resultat button {
-    margin-top: 10px;
+#message {
+    padding: 10px;
+    border-radius: 7px;
+    margin: 10px 0;
+    color: #e8d7ff;
 }
 
 hr {
     border: 0;
-    border-top: 1px solid #60477e;
+    border-top: 1px solid #51406e;
     margin: 20px 0;
 }
 
 @media(max-width: 600px) {
     body {
-        padding: 10px;
+        padding: 8px;
     }
 
-    .champ-personnalise {
-        grid-template-columns: 1fr;
+    .panel {
+        padding: 13px;
+    }
+
+    h1 {
+        font-size: 28px;
     }
 }
 </style>
@@ -189,881 +191,671 @@ hr {
 <div class="container">
 
 <h1>📚 Ma Médiathèque</h1>
+<p style="text-align:center;color:#aaa">
+    Gérez tous vos documents au même endroit
+</p>
+
+<div id="message"></div>
 
 <!-- STATISTIQUES -->
-
-<div class="section">
+<div class="panel">
     <h2>📊 Statistiques</h2>
 
     <div class="stats">
         <div class="stat">
+            Documents au catalogue
             <strong id="total">0</strong>
-            Livres au catalogue
         </div>
 
         <div class="stat">
-            <strong id="disponibles">0</strong>
-            Livres disponibles
+            Disponibles
+            <strong id="available">0</strong>
         </div>
 
         <div class="stat">
-            <strong id="empruntes">0</strong>
-            Livres empruntés
+            Empruntés
+            <strong id="borrowed">0</strong>
         </div>
 
         <div class="stat">
-            <strong id="totalEmprunts">0</strong>
             Emprunts enregistrés
+            <strong id="loans">0</strong>
         </div>
     </div>
 </div>
 
-<!-- REPERTORIER -->
+<!-- RECHERCHE INTERNET -->
+<div class="panel">
+    <h2>🌐 Rechercher un document sur Internet</h2>
 
-<div class="section">
-
-    <h2>➕ Répertorier un livre</h2>
-
-    <p class="info">
-        Remplis au moins une information, puis clique sur
-        « Rechercher les livres correspondants ».
-        Tu peux remplir plusieurs champs simultanément.
-        Le site affichera les livres correspondant à ta recherche.
+    <p>
+        Remplis au moins un champ. La recherche essaiera de retrouver
+        les documents correspondants.
     </p>
 
-    <label>ISBN</label>
-    <input id="isbn" placeholder="ISBN">
+    <div class="grid">
+        <div>
+            <label>ISBN</label>
+            <input id="searchISBN" placeholder="Exemple : 9782070612758">
+        </div>
 
-    <label>Titre</label>
-    <input id="titre" placeholder="Titre du livre">
+        <div>
+            <label>Titre</label>
+            <input id="searchTitle" placeholder="Titre du document">
+        </div>
 
-    <label>Auteur</label>
-    <input id="auteur" placeholder="Auteur">
+        <div>
+            <label>Auteur</label>
+            <input id="searchAuthor" placeholder="Nom de l'auteur">
+        </div>
 
-    <label>Éditeur</label>
-    <input id="editeur" placeholder="Éditeur">
+        <div>
+            <label>Éditeur</label>
+            <input id="searchPublisher" placeholder="Nom de l'éditeur">
+        </div>
 
-    <label>Année de parution</label>
-    <input id="annee" placeholder="Année de parution">
+        <div>
+            <label>Collection</label>
+            <input id="searchCollection" placeholder="Nom de la collection">
+        </div>
 
-    <h3>Autres informations</h3>
+        <div>
+            <label>Année de publication</label>
+            <input id="searchYear" placeholder="Exemple : 2020">
+        </div>
 
-    <p class="info">
-        Ajoute autant d'informations que nécessaire :
-        collection, série, tome, genre, langue, sujet,
-        illustrateur, nombre de pages, etc.
-    </p>
-
-    <div id="champsPersonnalises"></div>
-
-    <button onclick="ajouterChamp()">
-        + Ajouter une information
-    </button>
-
-    <hr>
-
-    <button id="boutonRecherche" onclick="rechercherLivres()">
-        🔎 Rechercher les livres correspondants
-    </button>
-
-    <button class="danger" onclick="viderFormulaire()">
-        Effacer les champs
-    </button>
-
-    <p id="message"></p>
-
-    <!-- RESULTATS DE LA RECHERCHE -->
-
-    <div id="zoneResultats" style="display:none">
-
-        <hr>
-
-        <h2>📚 Livres correspondants</h2>
-
-        <p class="info">
-            Sélectionne le livre que tu souhaites répertorier.
-            Ses informations seront automatiquement reportées
-            dans le formulaire pour que tu puisses les vérifier.
-        </p>
-
-        <p id="nombreResultats"></p>
-
-        <div id="resultats"></div>
-
+        <div>
+            <label>Autre information</label>
+            <input id="searchOther" placeholder="Un mot ou une information">
+        </div>
     </div>
 
+    <button onclick="searchOnline()">🔎 Rechercher les documents</button>
+    <button class="secondary" onclick="clearOnlineSearch()">Effacer les critères</button>
+
+    <div id="onlineResults"></div>
+</div>
+
+<!-- AJOUT / MODIFICATION -->
+<div class="panel" id="formPanel">
+    <h2 id="formTitle">➕ Ajouter un document</h2>
+
+    <input type="hidden" id="editId">
+
+    <div class="grid">
+        <div>
+            <label>ISBN</label>
+            <input id="isbn" placeholder="ISBN">
+        </div>
+
+        <div>
+            <label>Titre *</label>
+            <input id="title" placeholder="Titre du document">
+        </div>
+
+        <div>
+            <label>Auteur</label>
+            <input id="author" placeholder="Auteur">
+        </div>
+
+        <div>
+            <label>Éditeur</label>
+            <input id="publisher" placeholder="Éditeur">
+        </div>
+
+        <div>
+            <label>Année de publication</label>
+            <input id="year" placeholder="Année">
+        </div>
+
+        <div>
+            <label>Collection</label>
+            <input id="collection" placeholder="Collection">
+        </div>
+
+        <div>
+            <label>Tome / Volume</label>
+            <input id="volume" placeholder="Numéro du tome">
+        </div>
+
+        <div>
+            <label>Nombre de pages</label>
+            <input id="pages" type="number" min="0" placeholder="Nombre de pages">
+        </div>
+
+        <div>
+            <label>Langue</label>
+            <input id="language" placeholder="Langue">
+        </div>
+
+        <div>
+            <label>Illustrateur</label>
+            <input id="illustrator" placeholder="Illustrateur">
+        </div>
+
+        <div>
+            <label>Genre / Thème</label>
+            <input id="genre" placeholder="Genre ou thème">
+        </div>
+
+        <div>
+            <label>Emplacement</label>
+            <input id="location" placeholder="Exemple : Étagère 2">
+        </div>
+    </div>
+
+    <label>Autres informations</label>
+    <textarea id="otherInfo" placeholder="Ajoute ici toutes les autres informations utiles..."></textarea>
+
+    <label>Informations supplémentaires personnalisées</label>
+    <div id="customFields"></div>
+
+    <button class="secondary" onclick="addCustomField()">＋ Ajouter un champ personnalisé</button>
+
     <hr>
 
-    <button onclick="enregistrerLivre()">
-        ✅ Ajouter au catalogue
-    </button>
-
+    <button onclick="saveBook()">💾 Enregistrer le document</button>
+    <button class="secondary" onclick="resetForm()">Annuler</button>
 </div>
 
 <!-- CATALOGUE -->
-
-<div class="section">
-
+<div class="panel">
     <h2>📖 Mon catalogue</h2>
 
-    <input
-        id="rechercheCatalogue"
-        placeholder="Rechercher dans toutes les informations..."
-        oninput="afficherLivres()"
-    >
+    <label>Rechercher dans toute ma médiathèque</label>
+    <input id="catalogSearch" placeholder="ISBN, titre, auteur, éditeur, année, collection..." oninput="displayBooks()">
 
-    <p class="info">
-        Recherche dans les ISBN, titres, auteurs,
-        éditeurs, années et toutes les informations personnalisées.
-    </p>
-
-    <p id="nombreCatalogue"></p>
-
-    <div id="catalogue"></div>
-
+    <div id="bookList"></div>
 </div>
 
 <!-- HISTORIQUE -->
-
-<div class="section">
-
-    <h2>📚 Historique des emprunts</h2>
-
-    <div id="historique"></div>
-
+<div class="panel">
+    <h2>📋 Historique des emprunts</h2>
+    <div id="historyList"></div>
 </div>
 
 </div>
 
 <script>
+let books = JSON.parse(localStorage.getItem("mesLivres") || "[]");
+let history = JSON.parse(localStorage.getItem("historique") || "[]");
 
-// ======================================
-// DONNEES
-// ======================================
-
-let livres = JSON.parse(localStorage.getItem("mesLivres")) || [];
-let historique = JSON.parse(localStorage.getItem("historique")) || [];
-
-let resultatsInternet = [];
-let livreEnModification = null;
-
-function creerId() {
-    return Date.now().toString() +
-        Math.random().toString(36).slice(2);
+function saveData() {
+    localStorage.setItem("mesLivres", JSON.stringify(books));
+    localStorage.setItem("historique", JSON.stringify(history));
+    updateStats();
+    displayBooks();
+    displayHistory();
 }
 
-livres.forEach(livre => {
-    if (!livre.id) livre.id = creerId();
-    if (!livre.extra) livre.extra = {};
-    if (livre.emprunte === undefined) livre.emprunte = false;
-    if (!livre.emprunteur) livre.emprunteur = "";
-});
-
-function sauvegarder() {
-    localStorage.setItem("mesLivres", JSON.stringify(livres));
-    localStorage.setItem("historique", JSON.stringify(historique));
+function showMessage(text) {
+    const message = document.getElementById("message");
+    message.textContent = text;
+    setTimeout(() => {
+        if (message.textContent === text) message.textContent = "";
+    }, 3500);
 }
 
-function normaliser(texte) {
-    return String(texte ?? "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .trim();
+function updateStats() {
+    document.getElementById("total").textContent = books.length;
+
+    document.getElementById("available").textContent =
+        books.filter(book => !book.borrowed).length;
+
+    document.getElementById("borrowed").textContent =
+        books.filter(book => book.borrowed).length;
+
+    document.getElementById("loans").textContent = history.length;
 }
 
-function echapper(texte) {
-    return String(texte ?? "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[c]);
+function addCustomField(name = "", value = "") {
+    const container = document.getElementById("customFields");
+
+    const div = document.createElement("div");
+    div.className = "grid";
+
+    const nameInput = document.createElement("input");
+    nameInput.placeholder = "Nom de l'information";
+    nameInput.value = name;
+
+    const valueInput = document.createElement("input");
+    valueInput.placeholder = "Valeur";
+    valueInput.value = value;
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "danger";
+    removeButton.textContent = "Supprimer";
+    removeButton.onclick = () => div.remove();
+
+    div.append(nameInput, valueInput, removeButton);
+    container.appendChild(div);
 }
 
-function nomLivre(livre) {
-    return livre.titre ||
-        livre.auteur ||
-        livre.isbn ||
-        "Livre sans titre";
+function getCustomFields() {
+    return Array.from(document.querySelectorAll("#customFields > div"))
+        .map(div => {
+            const inputs = div.querySelectorAll("input");
+            return {
+                name: inputs[0].value.trim(),
+                value: inputs[1].value.trim()
+            };
+        })
+        .filter(field => field.name || field.value);
 }
 
-// ======================================
-// CHAMPS PERSONNALISES
-// ======================================
+function saveBook() {
+    const id = document.getElementById("editId").value;
+    const title = document.getElementById("title").value.trim();
 
-function ajouterChamp(nom = "", valeur = "") {
+    if (!title) {
+        alert("Le titre est obligatoire.");
+        return;
+    }
 
-    const zone = document.getElementById("champsPersonnalises");
-
-    const ligne = document.createElement("div");
-    ligne.className = "champ-personnalise";
-
-    const champNom = document.createElement("input");
-    champNom.placeholder = "Nom de l'information";
-    champNom.value = nom;
-
-    const champValeur = document.createElement("input");
-    champValeur.placeholder = "Valeur";
-    champValeur.value = valeur;
-
-    const bouton = document.createElement("button");
-    bouton.textContent = "Supprimer";
-    bouton.type = "button";
-    bouton.onclick = () => ligne.remove();
-
-    ligne.append(champNom, champValeur, bouton);
-
-    zone.appendChild(ligne);
-}
-
-function recupererChamps() {
-
-    const extra = {};
-
-    document.querySelectorAll(".champ-personnalise").forEach(ligne => {
-
-        const champs = ligne.querySelectorAll("input");
-
-        const nom = champs[0].value.trim();
-        const valeur = champs[1].value.trim();
-
-        if (nom && valeur) {
-            extra[nom] = valeur;
-        }
-    });
-
-    return extra;
-}
-
-// ======================================
-// LECTURE DU FORMULAIRE
-// ======================================
-
-function lireFormulaire() {
-
-    return {
+    const book = {
+        id: id ? Number(id) : Date.now(),
         isbn: document.getElementById("isbn").value.trim(),
-        titre: document.getElementById("titre").value.trim(),
-        auteur: document.getElementById("auteur").value.trim(),
-        editeur: document.getElementById("editeur").value.trim(),
-        annee: document.getElementById("annee").value.trim(),
-        extra: recupererChamps()
-    };
-}
-
-function formulaireVide(donnees) {
-
-    return !donnees.isbn &&
-        !donnees.titre &&
-        !donnees.auteur &&
-        !donnees.editeur &&
-        !donnees.annee &&
-        Object.keys(donnees.extra).length === 0;
-}
-
-// ======================================
-// RECHERCHE DES LIVRES
-// ======================================
-
-async function rechercherLivres() {
-
-    const donnees = lireFormulaire();
-
-    const message = document.getElementById("message");
-    const zone = document.getElementById("zoneResultats");
-    const resultats = document.getElementById("resultats");
-    const bouton = document.getElementById("boutonRecherche");
-
-    if (formulaireVide(donnees)) {
-        message.textContent =
-            "❌ Remplis au moins une information pour rechercher.";
-        return;
-    }
-
-    message.textContent = "🔎 Recherche des livres en cours...";
-    resultats.innerHTML = "";
-    zone.style.display = "block";
-
-    bouton.disabled = true;
-
-    try {
-
-        const params = new URLSearchParams();
-
-        // Chaque champ connu devient un critère de recherche.
-
-        if (donnees.isbn) {
-            params.set("isbn", donnees.isbn.replace(/[\s-]/g, ""));
-        }
-
-        if (donnees.titre) {
-            params.set("title", donnees.titre);
-        }
-
-        if (donnees.auteur) {
-            params.set("author", donnees.auteur);
-        }
-
-        if (donnees.editeur) {
-            params.set("publisher", donnees.editeur);
-        }
-
-        if (donnees.annee) {
-            params.set("first_publish_year", donnees.annee);
-        }
-
-        // Les informations personnalisées sont recherchées
-        // comme termes complémentaires dans Open Library.
-
-        const motsPersonnalises = Object.values(donnees.extra)
-            .filter(Boolean);
-
-        if (motsPersonnalises.length) {
-            params.set("q", motsPersonnalises.join(" "));
-        }
-
-        params.set(
-            "fields",
-            "key,title,author_name,isbn,publisher,first_publish_year," +
-            "number_of_pages_median,language,subject,edition_count,cover_i"
-        );
-
-        params.set("limit", "100");
-
-        const url =
-            "https://openlibrary.org/search.json?" +
-            params.toString();
-
-        const reponse = await fetch(url);
-
-        if (!reponse.ok) {
-            throw new Error("Recherche impossible");
-        }
-
-        const donneesWeb = await reponse.json();
-
-        if (!donneesWeb.docs || donneesWeb.docs.length === 0) {
-
-            message.textContent =
-                "Aucun livre trouvé avec ces informations.";
-
-            document.getElementById("nombreResultats").textContent = "";
-            return;
-        }
-
-        resultatsInternet = donneesWeb.docs;
-
-        afficherResultatsInternet();
-
-        message.textContent = "✅ Recherche terminée !";
-
-    } catch (erreur) {
-
-        message.textContent =
-            "❌ Impossible de contacter Open Library. Vérifie ta connexion.";
-
-    } finally {
-
-        bouton.disabled = false;
-
-    }
-}
-
-// ======================================
-// AFFICHER TOUS LES RESULTATS
-// ======================================
-
-function afficherResultatsInternet() {
-
-    const zone = document.getElementById("resultats");
-
-    document.getElementById("nombreResultats").textContent =
-        resultatsInternet.length + " livre(s) trouvé(s).";
-
-    if (resultatsInternet.length === 0) {
-        zone.innerHTML = "<p>Aucun résultat.</p>";
-        return;
-    }
-
-    zone.innerHTML = resultatsInternet.map((livre, index) => {
-
-        const isbn = (livre.isbn || [])[0] || "";
-        const auteur = (livre.author_name || []).join(", ");
-        const editeur = (livre.publisher || []).join(", ");
-        const annee = livre.first_publish_year || "";
-        const pages = livre.number_of_pages_median || "";
-        const langue = (livre.language || []).join(", ");
-        const sujets = (livre.subject || []).slice(0, 10).join(", ");
-
-        const couverture = livre.cover_i
-            ? "https://covers.openlibrary.org/b/id/" +
-                livre.cover_i + "-M.jpg"
-            : "";
-
-        return `
-
-            <div class="resultat">
-
-                ${couverture ? `
-                    <img
-                        class="couverture"
-                        src="${echapper(couverture)}"
-                        alt="Couverture du livre"
-                    >
-                ` : ""}
-
-                <h3>${echapper(livre.title || "Titre inconnu")}</h3>
-
-                <p><strong>ISBN :</strong> ${echapper(isbn)}</p>
-
-                <p><strong>Auteur :</strong> ${echapper(auteur)}</p>
-
-                <p><strong>Éditeur :</strong> ${echapper(editeur)}</p>
-
-                <p><strong>Année :</strong> ${echapper(annee)}</p>
-
-                <p><strong>Pages :</strong> ${echapper(pages)}</p>
-
-                <p><strong>Langue :</strong> ${echapper(langue)}</p>
-
-                <p><strong>Sujets :</strong> ${echapper(sujets)}</p>
-
-                <button onclick="selectionnerLivre(${index})">
-                    Choisir ce livre
-                </button>
-
-                <div style="clear:both"></div>
-
-            </div>
-
-        `;
-
-    }).join("");
-}
-
-// ======================================
-// SELECTIONNER UN LIVRE
-// ======================================
-
-function selectionnerLivre(index) {
-
-    const livre = resultatsInternet[index];
-
-    if (!livre) return;
-
-    document.getElementById("isbn").value =
-        (livre.isbn || [])[0] || "";
-
-    document.getElementById("titre").value =
-        livre.title || "";
-
-    document.getElementById("auteur").value =
-        (livre.author_name || []).join(", ");
-
-    document.getElementById("editeur").value =
-        (livre.publisher || []).join(", ");
-
-    document.getElementById("annee").value =
-        livre.first_publish_year || "";
-
-    const zone = document.getElementById("champsPersonnalises");
-    zone.innerHTML = "";
-
-    const informations = {
-        "Nombre de pages": livre.number_of_pages_median || "",
-        "Langue": (livre.language || []).join(", "),
-        "Sujets": (livre.subject || []).join(", "),
-        "Nombre d'éditions": livre.edition_count || "",
-        "Identifiant Open Library": livre.key || ""
+        title,
+        author: document.getElementById("author").value.trim(),
+        publisher: document.getElementById("publisher").value.trim(),
+        year: document.getElementById("year").value.trim(),
+        collection: document.getElementById("collection").value.trim(),
+        volume: document.getElementById("volume").value.trim(),
+        pages: document.getElementById("pages").value.trim(),
+        language: document.getElementById("language").value.trim(),
+        illustrator: document.getElementById("illustrator").value.trim(),
+        genre: document.getElementById("genre").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        otherInfo: document.getElementById("otherInfo").value.trim(),
+        customFields: getCustomFields(),
+        borrowed: false,
+        borrower: "",
+        borrowDate: "",
+        returnDate: ""
     };
 
-    Object.entries(informations).forEach(([nom, valeur]) => {
-        if (valeur) ajouterChamp(nom, valeur);
-    });
+    if (id) {
+        const oldBook = books.find(b => b.id === Number(id));
 
-    document.getElementById("message").textContent =
-        "✅ Livre sélectionné ! Vérifie les informations puis ajoute-le.";
+        if (oldBook) {
+            book.borrowed = oldBook.borrowed;
+            book.borrower = oldBook.borrower;
+            book.borrowDate = oldBook.borrowDate;
+            book.returnDate = oldBook.returnDate;
 
-    zone.parentElement.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-}
-
-// ======================================
-// ENREGISTRER UN LIVRE
-// ======================================
-
-function enregistrerLivre() {
-
-    const donnees = lireFormulaire();
-
-    const message = document.getElementById("message");
-
-    if (formulaireVide(donnees)) {
-
-        message.textContent =
-            "❌ Remplis au moins une information.";
-
-        return;
-    }
-
-    const doublon = livres.some(livre =>
-        livre.id !== livreEnModification &&
-        donnees.isbn &&
-        normaliser(livre.isbn) === normaliser(donnees.isbn)
-    );
-
-    if (doublon) {
-
-        message.textContent =
-            "❌ Un livre avec cet ISBN existe déjà.";
-
-        return;
-    }
-
-    if (livreEnModification) {
-
-        const livre = livres.find(l => l.id === livreEnModification);
-
-        if (!livre) return;
-
-        Object.assign(livre, donnees);
-
-        livreEnModification = null;
-
-        message.textContent = "✅ Livre modifié !";
-
+            books = books.map(b => b.id === Number(id) ? book : b);
+        }
+        showMessage("Document modifié !");
     } else {
-
-        livres.push({
-            id: creerId(),
-            ...donnees,
-            emprunte: false,
-            emprunteur: ""
-        });
-
-        message.textContent = "✅ Livre ajouté au catalogue !";
+        books.push(book);
+        showMessage("Document ajouté !");
     }
 
-    sauvegarder();
-
-    viderFormulaire(false);
-
-    actualiser();
+    resetForm();
+    saveData();
 }
 
-// ======================================
-// VIDER LE FORMULAIRE
-// ======================================
+function resetForm() {
+    document.getElementById("editId").value = "";
+    document.getElementById("formTitle").textContent = "➕ Ajouter un document";
 
-function viderFormulaire(effacerMessage = true) {
+    [
+        "isbn", "title", "author", "publisher", "year",
+        "collection", "volume", "pages", "language",
+        "illustrator", "genre", "location", "otherInfo"
+    ].forEach(id => document.getElementById(id).value = "");
 
-    ["isbn", "titre", "auteur", "editeur", "annee"].forEach(id => {
-        document.getElementById(id).value = "";
-    });
-
-    document.getElementById("champsPersonnalises").innerHTML = "";
-
-    document.getElementById("resultats").innerHTML = "";
-    document.getElementById("zoneResultats").style.display = "none";
-
-    resultatsInternet = [];
-    livreEnModification = null;
-
-    if (effacerMessage) {
-        document.getElementById("message").textContent = "";
-    }
+    document.getElementById("customFields").innerHTML = "";
 }
 
-// ======================================
-// RECHERCHE DANS LE CATALOGUE
-// ======================================
+function editBook(id) {
+    const book = books.find(b => b.id === id);
+    if (!book) return;
 
-function afficherLivres() {
+    document.getElementById("editId").value = book.id;
+    document.getElementById("formTitle").textContent = "✏️ Modifier le document";
 
-    const recherche = normaliser(
-        document.getElementById("rechercheCatalogue").value
-    );
+    const fields = [
+        "isbn", "title", "author", "publisher", "year",
+        "collection", "volume", "pages", "language",
+        "illustrator", "genre", "location", "otherInfo"
+    ];
 
-    const catalogue = document.getElementById("catalogue");
-
-    const resultats = livres.filter(livre => {
-
-        if (!recherche) return true;
-
-        const informations = [
-            ...Object.values(livre),
-            ...Object.keys(livre.extra || {}),
-            ...Object.values(livre.extra || {})
-        ];
-
-        return informations.some(info =>
-            normaliser(info).includes(recherche)
-        );
+    fields.forEach(field => {
+        document.getElementById(field).value = book[field] || "";
     });
 
-    document.getElementById("nombreCatalogue").textContent =
-        resultats.length + " livre(s) trouvé(s).";
+    document.getElementById("customFields").innerHTML = "";
 
-    if (resultats.length === 0) {
-
-        catalogue.innerHTML =
-            "<p>Aucun livre correspondant trouvé.</p>";
-
-        return;
-    }
-
-    catalogue.innerHTML = resultats.map(livre => {
-
-        const extra = Object.entries(livre.extra || {})
-            .map(([nom, valeur]) => `
-                <p>
-                    <strong>${echapper(nom)} :</strong>
-                    ${echapper(valeur)}
-                </p>
-            `).join("");
-
-        return `
-
-            <div class="livre">
-
-                <h3>${echapper(nomLivre(livre))}</h3>
-
-                ${livre.isbn ? `<p><strong>ISBN :</strong> ${echapper(livre.isbn)}</p>` : ""}
-                ${livre.titre ? `<p><strong>Titre :</strong> ${echapper(livre.titre)}</p>` : ""}
-                ${livre.auteur ? `<p><strong>Auteur :</strong> ${echapper(livre.auteur)}</p>` : ""}
-                ${livre.editeur ? `<p><strong>Éditeur :</strong> ${echapper(livre.editeur)}</p>` : ""}
-                ${livre.annee ? `<p><strong>Année :</strong> ${echapper(livre.annee)}</p>` : ""}
-
-                ${extra}
-
-                <p class="${livre.emprunte ? "emprunte" : "disponible"}">
-                    ${livre.emprunte
-                        ? "📕 Emprunté par " + echapper(livre.emprunteur)
-                        : "📗 Disponible"}
-                </p>
-
-                <div class="actions">
-
-                    ${livre.emprunte
-                        ? `<button onclick="retournerLivre('${livre.id}')">Retourner</button>`
-                        : `<button onclick="emprunterLivre('${livre.id}')">Emprunter</button>`}
-
-                    <button onclick="modifierLivre('${livre.id}')">
-                        Modifier
-                    </button>
-
-                    <button class="danger"
-                        onclick="supprimerLivre('${livre.id}')">
-                        Supprimer
-                    </button>
-
-                </div>
-
-            </div>
-
-        `;
-
-    }).join("");
-}
-
-// ======================================
-// MODIFIER UN LIVRE
-// ======================================
-
-function modifierLivre(id) {
-
-    const livre = livres.find(l => l.id === id);
-
-    if (!livre) return;
-
-    livreEnModification = id;
-
-    document.getElementById("isbn").value = livre.isbn || "";
-    document.getElementById("titre").value = livre.titre || "";
-    document.getElementById("auteur").value = livre.auteur || "";
-    document.getElementById("editeur").value = livre.editeur || "";
-    document.getElementById("annee").value = livre.annee || "";
-
-    document.getElementById("champsPersonnalises").innerHTML = "";
-
-    Object.entries(livre.extra || {}).forEach(([nom, valeur]) => {
-        ajouterChamp(nom, valeur);
+    (book.customFields || []).forEach(field => {
+        addCustomField(field.name, field.value);
     });
 
-    document.getElementById("message").textContent =
-        "Modifie les informations puis clique sur Ajouter au catalogue pour enregistrer.";
-
-    document.getElementById("titre").scrollIntoView({
+    document.getElementById("formPanel").scrollIntoView({
         behavior: "smooth"
     });
 }
 
-// ======================================
-// EMPRUNTER
-// ======================================
+function deleteBook(id) {
+    if (!confirm("Supprimer définitivement ce document ?")) return;
 
-function emprunterLivre(id) {
+    books = books.filter(book => book.id !== id);
+    saveData();
+    showMessage("Document supprimé.");
+}
 
-    const livre = livres.find(l => l.id === id);
+function borrowBook(id) {
+    const book = books.find(b => b.id === id);
+    if (!book || book.borrowed) return;
 
-    if (!livre || livre.emprunte) return;
+    const borrower = prompt("Nom de la personne qui emprunte le document :");
+    if (!borrower || !borrower.trim()) return;
 
-    const emprunteur = prompt(
-        "Nom de la personne qui emprunte le livre :"
-    );
+    book.borrowed = true;
+    book.borrower = borrower.trim();
+    book.borrowDate = new Date().toLocaleDateString("fr-FR");
 
-    if (!emprunteur || !emprunteur.trim()) return;
-
-    livre.emprunte = true;
-    livre.emprunteur = emprunteur.trim();
-
-    historique.push({
-        livreId: livre.id,
-        livre: nomLivre(livre),
-        isbn: livre.isbn || "",
-        emprunteur: livre.emprunteur,
-        dateEmprunt: new Date().toLocaleString("fr-FR"),
-        dateRetour: "",
-        statut: "Emprunt en cours"
+    history.unshift({
+        title: book.title,
+        borrower: book.borrower,
+        action: "Emprunt",
+        date: book.borrowDate
     });
 
-    sauvegarder();
-    actualiser();
+    saveData();
+    showMessage("Emprunt enregistré !");
 }
 
-// ======================================
-// RETOURNER
-// ======================================
+function returnBook(id) {
+    const book = books.find(b => b.id === id);
+    if (!book || !book.borrowed) return;
 
-function retournerLivre(id) {
+    const date = new Date().toLocaleDateString("fr-FR");
 
-    const livre = livres.find(l => l.id === id);
+    history.unshift({
+        title: book.title,
+        borrower: book.borrower,
+        action: "Retour",
+        date
+    });
 
-    if (!livre || !livre.emprunte) return;
+    book.borrowed = false;
+    book.returnDate = date;
+    book.borrower = "";
+    book.borrowDate = "";
 
-    livre.emprunte = false;
-    livre.emprunteur = "";
+    saveData();
+    showMessage("Retour enregistré !");
+}
 
-    for (let i = historique.length - 1; i >= 0; i--) {
+function displayBooks() {
+    const list = document.getElementById("bookList");
+    const query = document.getElementById("catalogSearch").value.toLowerCase().trim();
 
-        const emprunt = historique[i];
+    list.innerHTML = "";
 
-        if (
-            emprunt.livreId === id &&
-            emprunt.statut === "Emprunt en cours"
-        ) {
+    const filtered = books.filter(book => {
+        const content = JSON.stringify(book).toLowerCase();
+        return content.includes(query);
+    });
 
-            emprunt.dateRetour = new Date().toLocaleString("fr-FR");
-            emprunt.statut = "Livre rendu";
+    if (filtered.length === 0) {
+        list.textContent = "Aucun document trouvé.";
+        return;
+    }
 
-            break;
+    filtered.forEach(book => {
+        const div = document.createElement("div");
+        div.className = "book";
+
+        const title = document.createElement("h3");
+        title.textContent = book.title || "Sans titre";
+        div.appendChild(title);
+
+        const details = [
+            ["ISBN", book.isbn],
+            ["Auteur", book.author],
+            ["Éditeur", book.publisher],
+            ["Année", book.year],
+            ["Collection", book.collection],
+            ["Tome / Volume", book.volume],
+            ["Pages", book.pages],
+            ["Langue", book.language],
+            ["Illustrateur", book.illustrator],
+            ["Genre / Thème", book.genre],
+            ["Emplacement", book.location],
+            ["Autres informations", book.otherInfo]
+        ];
+
+        details.forEach(([label, value]) => {
+            if (value) {
+                const p = document.createElement("p");
+                p.textContent = label + " : " + value;
+                div.appendChild(p);
+            }
+        });
+
+        (book.customFields || []).forEach(field => {
+            if (field.name || field.value) {
+                const p = document.createElement("p");
+                p.textContent = field.name + " : " + field.value;
+                div.appendChild(p);
+            }
+        });
+
+        const status = document.createElement("p");
+        status.textContent = book.borrowed
+            ? "🔴 Emprunté par " + book.borrower
+            : "🟢 Disponible";
+        div.appendChild(status);
+
+        if (book.borrowed) {
+            const button = document.createElement("button");
+            button.className = "success";
+            button.textContent = "↩ Rendre";
+            button.onclick = () => returnBook(book.id);
+            div.appendChild(button);
+        } else {
+            const button = document.createElement("button");
+            button.textContent = "📤 Emprunter";
+            button.onclick = () => borrowBook(book.id);
+            div.appendChild(button);
         }
-    }
 
-    sauvegarder();
-    actualiser();
+        const edit = document.createElement("button");
+        edit.className = "secondary";
+        edit.textContent = "✏️ Modifier";
+        edit.onclick = () => editBook(book.id);
+        div.appendChild(edit);
+
+        const remove = document.createElement("button");
+        remove.className = "danger";
+        remove.textContent = "🗑 Supprimer";
+        remove.onclick = () => deleteBook(book.id);
+        div.appendChild(remove);
+
+        list.appendChild(div);
+    });
 }
 
-// ======================================
-// SUPPRIMER
-// ======================================
+function displayHistory() {
+    const list = document.getElementById("historyList");
+    list.innerHTML = "";
 
-function supprimerLivre(id) {
-
-    const livre = livres.find(l => l.id === id);
-
-    if (!livre) return;
-
-    if (livre.emprunte) {
-        alert("Impossible de supprimer un livre emprunté.");
+    if (history.length === 0) {
+        list.textContent = "Aucun emprunt enregistré.";
         return;
     }
 
-    if (!confirm("Veux-tu vraiment supprimer ce livre ?")) {
+    history.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "result";
+
+        const p = document.createElement("p");
+        p.textContent =
+            item.action + " : " + item.title +
+            " — " + item.borrower +
+            " — " + item.date;
+
+        div.appendChild(p);
+        list.appendChild(div);
+    });
+}
+
+// RECHERCHE INTERNET
+async function searchOnline() {
+    const criteria = {
+        isbn: document.getElementById("searchISBN").value.trim(),
+        title: document.getElementById("searchTitle").value.trim(),
+        author: document.getElementById("searchAuthor").value.trim(),
+        publisher: document.getElementById("searchPublisher").value.trim(),
+        collection: document.getElementById("searchCollection").value.trim(),
+        year: document.getElementById("searchYear").value.trim(),
+        other: document.getElementById("searchOther").value.trim()
+    };
+
+    if (!Object.values(criteria).some(Boolean)) {
+        alert("Remplis au moins un champ pour effectuer une recherche.");
         return;
     }
 
-    livres = livres.filter(l => l.id !== id);
+    const results = document.getElementById("onlineResults");
+    results.innerHTML = "<p>Recherche en cours...</p>";
 
-    sauvegarder();
-    actualiser();
-}
+    const queries = [];
 
-// ======================================
-// STATISTIQUES
-// ======================================
-
-function afficherStats() {
-
-    const empruntes = livres.filter(l => l.emprunte).length;
-
-    document.getElementById("total").textContent = livres.length;
-
-    document.getElementById("empruntes").textContent = empruntes;
-
-    document.getElementById("disponibles").textContent =
-        livres.length - empruntes;
-
-    document.getElementById("totalEmprunts").textContent =
-        historique.length;
-}
-
-// ======================================
-// HISTORIQUE
-// ======================================
-
-function afficherHistorique() {
-
-    const zone = document.getElementById("historique");
-
-    if (historique.length === 0) {
-
-        zone.innerHTML = "<p>Aucun emprunt enregistré.</p>";
-
-        return;
+    if (criteria.isbn) {
+        queries.push("isbn:" + criteria.isbn);
+    }
+    if (criteria.title) {
+        queries.push("title:" + criteria.title);
+    }
+    if (criteria.author) {
+        queries.push("author:" + criteria.author);
+    }
+    if (criteria.publisher) {
+        queries.push("publisher:" + criteria.publisher);
+    }
+    if (criteria.collection) {
+        queries.push("series:" + criteria.collection);
+    }
+    if (criteria.year) {
+        queries.push("first_publish_year:" + criteria.year);
+    }
+    if (criteria.other) {
+        queries.push(criteria.other);
     }
 
-    zone.innerHTML = [...historique].reverse().map(emprunt => `
+    try {
+        const allResults = new Map();
 
-        <div class="livre">
+        for (const query of queries) {
+            const url = "https://openlibrary.org/search.json?q=" +
+                encodeURIComponent(query) + "&limit=30";
 
-            <h3>${echapper(emprunt.livre)}</h3>
+            const response = await fetch(url);
 
-            <p><strong>Emprunteur :</strong>
-                ${echapper(emprunt.emprunteur)}</p>
+            if (!response.ok) continue;
 
-            <p><strong>Date d'emprunt :</strong>
-                ${echapper(emprunt.dateEmprunt)}</p>
+            const data = await response.json();
 
-            <p><strong>Date de retour :</strong>
-                ${echapper(emprunt.dateRetour || "Pas encore rendu")}</p>
+            (data.docs || []).forEach(doc => {
+                const key = doc.key || doc.title + "|" + (doc.author_name || []).join(",");
+                allResults.set(key, doc);
+            });
+        }
 
-            <p class="${emprunt.statut === "Livre rendu"
-                ? "disponible" : "emprunte"}">
-                ${echapper(emprunt.statut)}
-            </p>
+        results.innerHTML = "";
 
-        </div>
+        const documents = Array.from(allResults.values()).slice(0, 100);
 
-    `).join("");
+        if (documents.length === 0) {
+            results.textContent = "Aucun document trouvé. Tu peux quand même l'ajouter manuellement.";
+            return;
+        }
+
+        const heading = document.createElement("h3");
+        heading.textContent = documents.length + " résultat(s) trouvé(s)";
+        results.appendChild(heading);
+
+        documents.forEach(doc => {
+            const div = document.createElement("div");
+            div.className = "result";
+
+            const title = document.createElement("h3");
+            title.textContent = doc.title || "Titre inconnu";
+            div.appendChild(title);
+
+            const details = [
+                "Auteur : " + ((doc.author_name || []).join(", ") || "Inconnu"),
+                "Éditeur : " + ((doc.publisher || []).slice(0, 3).join(", ") || "Inconnu"),
+                "Année : " + (doc.first_publish_year || "Inconnue"),
+                "ISBN : " + ((doc.isbn || []).slice(0, 3).join(", ") || "Inconnu"),
+                "Collection : " + ((doc.series || []).join(", ") || "Non renseignée")
+            ];
+
+            details.forEach(detail => {
+                const p = document.createElement("p");
+                p.textContent = detail;
+                div.appendChild(p);
+            });
+
+            const choose = document.createElement("button");
+            choose.textContent = "✔ Sélectionner et vérifier";
+            choose.onclick = () => fillFormFromResult(doc);
+
+            div.appendChild(choose);
+            results.appendChild(div);
+        });
+
+    } catch (error) {
+        results.innerHTML =
+            "Impossible de contacter le service de recherche. Vérifie ta connexion Internet.";
+    }
 }
 
-// ======================================
-// ACTUALISATION
-// ======================================
+function fillFormFromResult(doc) {
+    const set = (id, value) => {
+        document.getElementById(id).value = value || "";
+    };
 
-function actualiser() {
-    afficherLivres();
-    afficherStats();
-    afficherHistorique();
+    set("isbn", (doc.isbn || [])[0]);
+    set("title", doc.title);
+    set("author", (doc.author_name || []).join(", "));
+    set("publisher", (doc.publisher || [])[0]);
+    set("year", doc.first_publish_year);
+    set("collection", (doc.series || []).join(", "));
+    set("pages", doc.number_of_pages_median);
+
+    document.getElementById("formPanel").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    showMessage("Informations récupérées. Vérifie-les avant d'enregistrer.");
 }
 
-actualiser();
+function clearOnlineSearch() {
+    [
+        "searchISBN", "searchTitle", "searchAuthor",
+        "searchPublisher", "searchCollection",
+        "searchYear", "searchOther"
+    ].forEach(id => document.getElementById(id).value = "");
 
+    document.getElementById("onlineResults").innerHTML = "";
+}
+
+// INITIALISATION
+books = books.map(book => ({
+    ...book,
+    customFields: book.customFields || [],
+    borrowed: book.borrowed || false,
+    borrower: book.borrower || "",
+    borrowDate: book.borrowDate || "",
+    returnDate: book.returnDate || ""
+}));
+
+saveData();
 </script>
 
 </body>
