@@ -1,1 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma Médiathèque</title>
 
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101525;
+    color: white;
+}
+
+header {
+    background: #1b2540;
+    padding: 25px;
+    text-align: center;
+    border-bottom: 3px solid #8064d8;
+}
+
+header h1 {
+    margin: 0;
+    color: #b9a2ff;
+    font-size: 32px;
+}
+
+header p {
+    color: #b8bfd1;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: #202b47;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #354264;
+}
+
+.stat h2 {
+    color: #b9a2ff;
+    font-size: 30px;
+    margin: 5px;
+}
+
+.stat p {
+    color: #c5cadd;
+}
+
+.section {
+    background: #1b2540;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    border: 1px solid #354264;
+}
+
+h2 {
+    color: #b9a2ff;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0;
+    border-radius: 7px;
+    border: 1px solid #536080;
+    background: #111a2e;
+    color: white;
+    font-size: 15px;
+}
+
+button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    background: #7958cf;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 5px 3px;
+}
+
+button:hover {
+    background: #9878ed;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.search {
+    margin-bottom: 15px;
+}
+
+.book {
+    background: #263451;
+    padding: 17px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border-left: 5px solid #8064d8;
+}
+
+.book h3 {
+    margin-top: 0;
+    color: #d0c0ff;
+}
+
+.book p {
+    color: #d0d5e4;
+    line-height: 1.5;
+}
+
+.available {
+    color: #66e6a1;
+    font-weight: bold;
+}
+
+.borrowed {
+    color: #ffb66c;
+    font-weight: bold;
+}
+
+.danger {
+    background: #bd4655;
+}
+
+.danger:hover {
+    background: #e05a69;
+}
+
+.small {
+    color: #aab4ca;
+    font-size: 13px;
+}
+
+#message {
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 7px;
+    display: none;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #929bb0;
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Ma Médiathèque</h1>
+    <p>Gestion des livres, des emprunts et des retours</p>
+</header>
+
+<div class="container">
+
+    <!-- STATISTIQUES -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2 id="total">0</h2>
+            <p>Livres répertoriés</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="disponibles">0</h2>
+            <p>Livres disponibles</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="empruntes">0</h2>
+            <p>Livres empruntés</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="totalEmprunts">0</h2>
+            <p>Emprunts effectués</p>
+        </div>
+
+    </div>
+
+
+    <!-- AJOUTER UN LIVRE -->
+
+    <div class="section">
+
+        <h2>➕ Ajouter un livre</h2>
+
+        <label>ISBN du livre :</label>
+        <input id="isbn" placeholder="Exemple : 9782070360024">
+
+        <button onclick="rechercherISBN()">
+            🔎 Rechercher avec ISBN
+        </button>
+
+        <p class="small">
+            La recherche automatique nécessite une connexion Internet.
+        </p>
+
+        <label>Titre :</label>
+        <input id="titre" placeholder="Titre du livre">
+
+        <label>Auteur :</label>
+        <input id="auteur" placeholder="Nom de l'auteur">
+
+        <label>Éditeur :</label>
+        <input id="editeur" placeholder="Maison d'édition">
+
+        <label>Année de publication :</label>
+        <input id="annee" placeholder="Année">
+
+        <button onclick="ajouterLivre()">
+            Ajouter au catalogue
+        </button>
+
+    </div>
+
+
+    <!-- CATALOGUE -->
+
+    <div class="section">
+
+        <h2>📖 Catalogue des livres</h2>
+
+        <input
+            class="search"
+            id="recherche"
+            placeholder="Rechercher un titre, auteur ou ISBN..."
+            oninput="afficherLivres()"
+        >
+
+        <div id="catalogue"></div>
+
+    </div>
+
+
+    <!-- EMPRUNTS EN COURS -->
+
+    <div class="section">
+
+        <h2>📋 Emprunts en cours</h2>
+
+        <div id="listeEmprunts"></div>
+
+    </div>
+
+
+    <!-- HISTORIQUE -->
+
+    <div class="section">
+
+        <h2>📚 Historique des emprunts et retours</h2>
+
+        <div id="historique"></div>
+
+    </div>
+
+    <div id="message"></div>
+
+</div>
+
+<footer>
+    Ma Médiathèque - Logiciel personnel de gestion
+</footer>
+
+
+<script>
+
+// =================================
+// SAUVEGARDE DES DONNÉES
+// =================================
+
+let livres = JSON.parse(localStorage.getItem("mesLivres")) || [];
+let historique = JSON.parse(localStorage.getItem("historique")) || [];
+
+function sauvegarder() {
+    localStorage.setItem("mesLivres", JSON.stringify(livres));
+    localStorage.setItem("historique", JSON.stringify(historique));
+}
+
+
+// =================================
+// MESSAGES
+// =================================
+
+function message(texte) {
+    const zone = document.getElementById("message");
+
+    zone.textContent = texte;
+    zone.style.display = "block";
+
+    setTimeout(() => {
+        zone.style.display = "none";
+    }, 3500);
+}
+
+
+// =================================
+// RECHERCHE ISBN
+// =================================
+
+async function rechercherISBN() {
+
+    const isbn = document.getElementById("isbn").value.trim();
+
+    if (!/^(?:\d{10}|\d{13})$/.test(isbn)) {
+        message("Veuillez saisir un ISBN valide de 10 ou 13 chiffres.");
+        return;
+    }
+
+    const bouton = document.querySelector(
+        'button[onclick="rechercherISBN()"]'
+    );
+
+    bouton.disabled = true;
+    bouton.textContent = "Recherche en cours...";
+
+    try {
+
+        const url = "https://openlibrary.org/search.json?isbn=" +
+            encodeURIComponent(isbn);
+
+        const reponse = await fetch(url);
+
+        if (!reponse.ok) {
+            throw new Error("Erreur de recherche");
+        }
+
+        const donnees = await reponse.json();
+
+        if (!donnees.docs || donnees.docs.length === 0) {
+            message("Livre introuvable. Vous pouvez remplir les informations manuellement.");
+            return;
+        }
+
+        const livre = donnees.docs[0];
+
+        document.getElementById("titre").value =
+            livre.title || "";
+
+        document.getElementById("auteur").value =
+            livre.author_name ? livre.author_name.join(", ") : "";
+
+        document.getElementById("editeur").value =
+            livre.publisher ? livre.publisher[0] : "";
+
+        document.getElementById("annee").value =
+            livre.first_publish_year || "";
+
+        message("Informations du livre récupérées !");
+
+    } catch (erreur) {
+
+        message("Impossible de contacter la base de données. Réessayez ou remplissez les champs manuellement.");
+
+    } finally {
+
+        bouton.disabled = false;
+        bouton.textContent = "🔎 Rechercher avec ISBN";
+
+    }
+}
+
+
+// =================================
+// AJOUTER UN LIVRE
+// =================================
+
+function ajouterLivre() {
+
+    const isbn = document.getElementById("isbn").value.trim();
+    const titre = document.getElementById("titre").value.trim();
+    const auteur = document.getElementById("auteur").value.trim();
+    const editeur = document.getElementById("editeur").value.trim();
+    const annee = document.getElementById("annee").value.trim();
+
+    if (!/^(?:\d{10}|\d{13})$/.test(isbn)) {
+        message("Veuillez saisir un ISBN valide.");
+        return;
+    }
+
+    if (!titre || !auteur) {
+        message("Veuillez renseigner au minimum le titre et l'auteur.");
+        return;
+    }
+
+    if (livres.some(livre => livre.isbn === isbn)) {
+        message("Ce livre est déjà présent dans le catalogue.");
+        return;
+    }
+
+    livres.push({
+
+        isbn: isbn,
+        titre: titre,
+        auteur: auteur,
+        editeur: editeur,
+        annee: annee,
+        emprunte: false,
+        emprunteur: "",
+        dateEmprunt: ""
+
+    });
+
+    sauvegarder();
+
+    document.getElementById("isbn").value = "";
+    document.getElementById("titre").value = "";
+    document.getElementById("auteur").value = "";
+    document.getElementById("editeur").value = "";
+    document.getElementById("annee").value = "";
+
+    afficherTout();
+
+    message("Livre ajouté au catalogue !");
+
+}
+
+
+// =================================
+// AFFICHER LES LIVRES
+// =================================
+
+function afficherLivres() {
+
+    const catalogue = document.getElementById("catalogue");
+
+    const recherche = document.getElementById("recherche")
+        .value.toLowerCase();
+
+    catalogue.innerHTML = "";
+
+    const resultats = livres.filter(livre =>
+
+        livre.titre.toLowerCase().includes(recherche) ||
+        livre.auteur.toLowerCase().includes(recherche) ||
+        livre.isbn.includes(recherche)
+
+    );
+
+    if (resultats.length === 0) {
+
+        catalogue.innerHTML = "<p>Aucun livre trouvé.</p>";
+        return;
+
+    }
+
+    resultats.forEach(livre => {
+
+        const index = livres.indexOf(livre);
+
+        const statut = livre.emprunte
+            ? '<span class="borrowed">● Emprunté</span>'
+            : '<span class="available">● Disponible</span>';
+
+        catalogue.innerHTML += `
+
+            <div class="book">
+
+                <h3>${echapper(livre.titre)}</h3>
+
+                <p>
+                    <b>Auteur :</b> ${echapper(livre.auteur)}<br>
+                    <b>ISBN :</b> ${echapper(livre.isbn)}<br>
+                    <b>Éditeur :</b> ${echapper(livre.editeur || "Non renseigné")}<br>
+                    <b>Année :</b> ${echapper(livre.annee || "Non renseignée")}
+                </p>
+
+                <p>Statut : ${statut}</p>
+
+                ${
+                    livre.emprunte
+                    ? `
+                        <p>
+                            <b>Emprunteur :</b> ${echapper(livre.emprunteur)}<br>
+                            <b>Date d'emprunt :</b> ${echapper(livre.dateEmprunt)}
+                        </p>
+                        <button onclick="retour(${index})">
+                            ↩ Enregistrer le retour
+                        </button>
+                    `
+                    : `
+                        <button onclick="emprunter(${index})">
+                            📖 Emprunter
+                        </button>
+                    `
+                }
+
+                <button class="danger" onclick="supprimerLivre(${index})">
+                    Supprimer
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+// =================================
+// EMPRUNTER UN LIVRE
+// =================================
+
+function emprunter(index) {
+
+    const livre = livres[index];
+
+    if (!livre || livre.emprunte) {
+        message("Ce livre n'est pas disponible.");
+        return;
+    }
+
+    const nom = prompt("Nom de l'emprunteur :");
+
+    if (!nom || !nom.trim()) {
+        message("Emprunt annulé.");
+        return;
+    }
+
+    const date = new Date().toLocaleDateString("fr-FR");
+
+    livre.emprunte = true;
+    livre.emprunteur = nom.trim();
+    livre.dateEmprunt = date;
+
+    historique.unshift({
+
+        titre: livre.titre,
+        isbn: livre.isbn,
+        emprunteur: nom.trim(),
+        dateEmprunt: date,
+        dateRetour: "",
+        statut: "Emprunt"
+
+    });
+
+    sauvegarder();
+    afficherTout();
+
+    message("Emprunt enregistré !");
+
+}
+
+
+// =================================
+// RETOURNER UN LIVRE
+// =================================
+
+function retour(index) {
+
+    const livre = livres[index];
+
+    if (!livre || !livre.emprunte) {
+        message("Ce livre n'est pas emprunté.");
+        return;
+    }
+
+    const date = new Date().toLocaleDateString("fr-FR");
+
+    livre.emprunte = false;
+    livre.emprunteur = "";
+    livre.dateEmprunt = "";
+
+    const operation = historique.find(item =>
+        item.isbn === livre.isbn &&
+        item.statut === "Emprunt"
+    );
+
+    if (operation) {
+
+        operation.dateRetour = date;
+        operation.statut = "Retourné";
+
+    }
+
+    sauvegarder();
+    afficherTout();
+
+    message("Retour du livre enregistré !");
+
+}
+
+
+// =================================
+// SUPPRIMER UN LIVRE
+// =================================
+
+function supprimerLivre(index) {
+
+    const livre = livres[index];
+
+    if (!livre) return;
+
+    if (livre.emprunte) {
+        message("Impossible de supprimer un livre actuellement emprunté.");
+        return;
+    }
+
+    if (!confirm("Voulez-vous vraiment supprimer ce livre ?")) {
+        return;
+    }
+
+    livres.splice(index, 1);
+
+    sauvegarder();
+    afficherTout();
+
+    message("Livre supprimé.");
+
+}
+
+
+// =================================
+// AFFICHER LES EMPRUNTS
+// =================================
+
+function afficherEmprunts() {
+
+    const zone = document.getElementById("listeEmprunts");
+
+    zone.innerHTML = "";
+
+    const emprunts = livres.filter(livre => livre.emprunte);
+
+    if (emprunts.length === 0) {
+
+        zone.innerHTML = "<p>Aucun emprunt en cours.</p>";
+        return;
+
+    }
+
+    emprunts.forEach(livre => {
+
+        zone.innerHTML += `
+
+            <div class="book">
+
+                <h3>${echapper(livre.titre)}</h3>
+
+                <p>
+                    Emprunteur : ${echapper(livre.emprunteur)}<br>
+                    ISBN : ${echapper(livre.isbn)}<br>
+                    Date : ${echapper(livre.dateEmprunt)}
+                </p>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+// =================================
+// HISTORIQUE
+// =================================
+
+function afficherHistorique() {
+
+    const zone = document.getElementById("historique");
+
+    zone.innerHTML = "";
+
+    if (historique.length === 0) {
+
+        zone.innerHTML = "<p>Aucun emprunt effectué pour le moment.</p>";
+        return;
+
+    }
+
+    historique.forEach(operation => {
+
+        zone.innerHTML += `
+
+            <div class="book">
+
+                <h3>${echapper(operation.titre)}</h3>
+
+                <p>
+                    ISBN : ${echapper(operation.isbn)}<br>
+                    Emprunteur : ${echapper(operation.emprunteur)}<br>
+                    Emprunt : ${echapper(operation.dateEmprunt)}<br>
+                    Retour : ${operation.dateRetour
+                        ? echapper(operation.dateRetour)
+                        : "Pas encore retourné"}
+                </p>
+
+                <b class="${operation.statut === 'Emprunt' ? 'borrowed' : 'available'}">
+                    ${echapper(operation.statut)}
+                </b>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+// =================================
+// STATISTIQUES
+// =================================
+
+function afficherStatistiques() {
+
+    const total = livres.length;
+
+    const empruntes = livres.filter(
+        livre => livre.emprunte
+    ).length;
+
+    const disponibles = total - empruntes;
+
+    document.getElementById("total").textContent = total;
+
+    document.getElementById("disponibles").textContent =
+        disponibles;
+
+    document.getElementById("empruntes").textContent =
+        empruntes;
+
+    document.getElementById("totalEmprunts").textContent =
+        historique.length;
+
+}
+
+
+// =================================
+// PROTECTION DE L'AFFICHAGE HTML
+// =================================
+
+function echapper(texte) {
+
+    return String(texte).replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[caractere]);
+
+}
+
+
+// =================================
+// ACTUALISATION
+// =================================
+
+function afficherTout() {
+
+    afficherStatistiques();
+    afficherLivres();
+    afficherEmprunts();
+    afficherHistorique();
+
+}
+
+afficherTout();
+
+</script>
+
+</body>
+</html>
