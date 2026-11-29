@@ -7,182 +7,72 @@
 <title>Ma Médiathèque</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+    margin:0;padding:20px;font-family:Arial,sans-serif;color:white;
+    background:radial-gradient(circle,#29204d,#090914)
 }
-
-body {
-    margin: 0;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    color: white;
-    background: radial-gradient(circle, #29204d, #090914);
+.container{max-width:1150px;margin:auto}
+h1{text-align:center;color:#d0a5ff;font-size:36px}
+h2{color:#d0a5ff;border-bottom:1px solid #684b91;padding-bottom:10px}
+h3{color:#d0a5ff}
+.panel{
+    background:#151529;border:1px solid #8055bd;border-radius:15px;
+    padding:20px;margin:20px 0;box-shadow:0 0 15px #0005
 }
-
-.container {
-    max-width: 1150px;
-    margin: auto;
+input,textarea,select{
+    width:100%;padding:11px;margin:6px 0 13px;
+    border:1px solid #7955a8;border-radius:7px;
+    background:#24213b;color:white;font-size:15px
 }
-
-h1 {
-    text-align: center;
-    color: #d0a5ff;
-    font-size: 36px;
+textarea{min-height:75px;resize:vertical}
+label{color:#d9c8ef;font-weight:bold}
+button{
+    border:none;padding:11px 16px;margin:5px 3px;border-radius:7px;
+    color:white;background:linear-gradient(90deg,#7038bb,#ad55d7);
+    cursor:pointer;font-size:14px
 }
-
-h2 {
-    color: #d0a5ff;
-    border-bottom: 1px solid #684b91;
-    padding-bottom: 10px;
+button:hover{filter:brightness(1.2)}
+button.danger{background:#a83252}
+button.secondary{background:#51456d}
+button.success{background:#287c58}
+.grid,.stats{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px
 }
-
-h3 {
-    color: #d0a5ff;
+.stat{
+    background:#24213b;border:1px solid #8055bd;padding:18px;
+    text-align:center;border-radius:10px
 }
-
-.panel {
-    background: #151529;
-    border: 1px solid #8055bd;
-    border-radius: 15px;
-    padding: 20px;
-    margin: 20px 0;
-    box-shadow: 0 0 15px #0005;
+.stat strong{display:block;font-size:27px;color:#d0a5ff;margin-top:8px}
+.book,.result{
+    background:#24213b;border:1px solid #604783;
+    border-radius:10px;padding:15px;margin:12px 0
 }
-
-input, textarea, select {
-    width: 100%;
-    padding: 11px;
-    margin: 6px 0 13px;
-    border: 1px solid #7955a8;
-    border-radius: 7px;
-    background: #24213b;
-    color: white;
-    font-size: 15px;
+.book p{color:#ddd;overflow-wrap:anywhere}
+.small{color:#aaa;font-size:13px}
+.hidden{display:none!important}
+#message{padding:10px;border-radius:7px;margin:10px 0;color:#e8d7ff}
+hr{border:0;border-top:1px solid #51406e;margin:20px 0}
+nav{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:7px;
+    background:#151529;border:1px solid #8055bd;border-radius:12px;
+    padding:12px;margin:20px 0
 }
-
-textarea {
-    min-height: 75px;
-    resize: vertical;
+nav button{margin:2px}
+nav button.active{background:#d0a5ff;color:#191329;font-weight:bold}
+.page{display:none}
+.page.active{display:block}
+.badge{
+    display:inline-block;padding:5px 9px;border-radius:6px;
+    background:#51456d;margin:3px;font-size:13px
 }
-
-label {
-    color: #d9c8ef;
-    font-weight: bold;
+.search-highlight{
+    border:2px solid #d0a5ff;background:#30234b
 }
-
-button {
-    border: none;
-    padding: 11px 16px;
-    margin: 5px 3px;
-    border-radius: 7px;
-    color: white;
-    background: linear-gradient(90deg, #7038bb, #ad55d7);
-    cursor: pointer;
-    font-size: 14px;
-}
-
-button:hover {
-    filter: brightness(1.2);
-}
-
-button.danger {
-    background: #a83252;
-}
-
-button.secondary {
-    background: #51456d;
-}
-
-button.success {
-    background: #287c58;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 12px;
-}
-
-.stat {
-    background: #24213b;
-    border: 1px solid #8055bd;
-    padding: 18px;
-    text-align: center;
-    border-radius: 10px;
-}
-
-.stat strong {
-    display: block;
-    font-size: 27px;
-    color: #d0a5ff;
-    margin-top: 8px;
-}
-
-.book {
-    background: #24213b;
-    border: 1px solid #604783;
-    border-radius: 10px;
-    padding: 15px;
-    margin: 12px 0;
-}
-
-.book h3 {
-    margin-top: 0;
-}
-
-.book p {
-    color: #ddd;
-    overflow-wrap: anywhere;
-}
-
-.small {
-    color: #aaa;
-    font-size: 13px;
-}
-
-.result {
-    background: #24213b;
-    border: 1px solid #684b91;
-    padding: 14px;
-    border-radius: 9px;
-    margin: 10px 0;
-}
-
-.hidden {
-    display: none;
-}
-
-#message {
-    padding: 10px;
-    border-radius: 7px;
-    margin: 10px 0;
-    color: #e8d7ff;
-}
-
-hr {
-    border: 0;
-    border-top: 1px solid #51406e;
-    margin: 20px 0;
-}
-
-@media(max-width: 600px) {
-    body {
-        padding: 8px;
-    }
-
-    .panel {
-        padding: 13px;
-    }
-
-    h1 {
-        font-size: 28px;
-    }
+@media(max-width:600px){
+    body{padding:8px}.panel{padding:13px}h1{font-size:28px}
+    nav button{flex:1}
 }
 </style>
 </head>
@@ -197,182 +87,144 @@ hr {
 
 <div id="message"></div>
 
-<!-- STATISTIQUES -->
-<div class="panel">
-    <h2>📊 Statistiques</h2>
+<nav>
+    <button class="active" data-page="accueil" onclick="showPage('accueil',this)">🏠 Accueil</button>
+    <button data-page="recherche" onclick="showPage('recherche',this)">🔎 Rechercher</button>
+    <button data-page="ajout" onclick="showPage('ajout',this)">➕ Ajouter</button>
+    <button data-page="catalogue" onclick="showPage('catalogue',this)">📚 Catalogue</button>
+    <button data-page="reservations" onclick="showPage('reservations',this)">📌 Réservations</button>
+    <button data-page="historique" onclick="showPage('historique',this)">📋 Historique</button>
+</nav>
 
-    <div class="stats">
-        <div class="stat">
-            Documents au catalogue
-            <strong id="total">0</strong>
-        </div>
-
-        <div class="stat">
-            Disponibles
-            <strong id="available">0</strong>
-        </div>
-
-        <div class="stat">
-            Empruntés
-            <strong id="borrowed">0</strong>
-        </div>
-
-        <div class="stat">
-            Emprunts enregistrés
-            <strong id="loans">0</strong>
-        </div>
-    </div>
-</div>
-
-<!-- RECHERCHE INTERNET -->
-<div class="panel">
-    <h2>🌐 Rechercher un document sur Internet</h2>
-
-    <p>
-        Remplis au moins un champ. La recherche essaiera de retrouver
-        les documents correspondants.
-    </p>
-
-    <div class="grid">
-        <div>
-            <label>ISBN</label>
-            <input id="searchISBN" placeholder="Exemple : 9782070612758">
-        </div>
-
-        <div>
-            <label>Titre</label>
-            <input id="searchTitle" placeholder="Titre du document">
-        </div>
-
-        <div>
-            <label>Auteur</label>
-            <input id="searchAuthor" placeholder="Nom de l'auteur">
-        </div>
-
-        <div>
-            <label>Éditeur</label>
-            <input id="searchPublisher" placeholder="Nom de l'éditeur">
-        </div>
-
-        <div>
-            <label>Collection</label>
-            <input id="searchCollection" placeholder="Nom de la collection">
-        </div>
-
-        <div>
-            <label>Année de publication</label>
-            <input id="searchYear" placeholder="Exemple : 2020">
-        </div>
-
-        <div>
-            <label>Autre information</label>
-            <input id="searchOther" placeholder="Un mot ou une information">
+<!-- PAGE ACCUEIL -->
+<section id="page-accueil" class="page active">
+    <div class="panel">
+        <h2>📊 Statistiques</h2>
+        <div class="stats">
+            <div class="stat">Documents au catalogue<strong id="total">0</strong></div>
+            <div class="stat">Disponibles<strong id="available">0</strong></div>
+            <div class="stat">Empruntés<strong id="borrowed">0</strong></div>
+            <div class="stat">Réservations en attente<strong id="reservationsCount">0</strong></div>
+            <div class="stat">Emprunts enregistrés<strong id="loans">0</strong></div>
         </div>
     </div>
 
-    <button onclick="searchOnline()">🔎 Rechercher les documents</button>
-    <button class="secondary" onclick="clearOnlineSearch()">Effacer les critères</button>
+    <div class="panel">
+        <h2>🔎 Recherche rapide par code-barres</h2>
+        <p>Tu peux saisir uniquement le code-barres pour retrouver un document.</p>
+        <input id="quickBarcode" placeholder="Saisir ou scanner le code-barres"
+               onkeydown="if(event.key==='Enter')quickBarcodeSearch()">
+        <button onclick="quickBarcodeSearch()">Rechercher</button>
+    </div>
+</section>
 
-    <div id="onlineResults"></div>
-</div>
+<!-- PAGE RECHERCHE -->
+<section id="page-recherche" class="page">
+    <div class="panel">
+        <h2>🔎 Rechercher dans ma médiathèque</h2>
+        <p>Tu peux remplir un seul champ ou plusieurs. Le code-barres suffit à lui seul.</p>
 
-<!-- AJOUT / MODIFICATION -->
-<div class="panel" id="formPanel">
-    <h2 id="formTitle">➕ Ajouter un document</h2>
+        <label>Code-barres</label>
+        <input id="searchBarcode" placeholder="Exemple : 3760123456789"
+               onkeydown="if(event.key==='Enter')searchLocal()">
 
-    <input type="hidden" id="editId">
-
-    <div class="grid">
-        <div>
-            <label>ISBN</label>
-            <input id="isbn" placeholder="ISBN">
+        <div class="grid">
+            <div><label>Titre</label><input id="localTitle" placeholder="Titre"></div>
+            <div><label>Auteur</label><input id="localAuthor" placeholder="Auteur"></div>
+            <div><label>Éditeur</label><input id="localPublisher" placeholder="Éditeur"></div>
+            <div><label>Année</label><input id="localYear" placeholder="Année"></div>
+            <div><label>Collection</label><input id="localCollection" placeholder="Collection"></div>
+            <div><label>Genre / Thème</label><input id="localGenre" placeholder="Genre ou thème"></div>
         </div>
 
-        <div>
-            <label>Titre *</label>
-            <input id="title" placeholder="Titre du document">
-        </div>
-
-        <div>
-            <label>Auteur</label>
-            <input id="author" placeholder="Auteur">
-        </div>
-
-        <div>
-            <label>Éditeur</label>
-            <input id="publisher" placeholder="Éditeur">
-        </div>
-
-        <div>
-            <label>Année de publication</label>
-            <input id="year" placeholder="Année">
-        </div>
-
-        <div>
-            <label>Collection</label>
-            <input id="collection" placeholder="Collection">
-        </div>
-
-        <div>
-            <label>Tome / Volume</label>
-            <input id="volume" placeholder="Numéro du tome">
-        </div>
-
-        <div>
-            <label>Nombre de pages</label>
-            <input id="pages" type="number" min="0" placeholder="Nombre de pages">
-        </div>
-
-        <div>
-            <label>Langue</label>
-            <input id="language" placeholder="Langue">
-        </div>
-
-        <div>
-            <label>Illustrateur</label>
-            <input id="illustrator" placeholder="Illustrateur">
-        </div>
-
-        <div>
-            <label>Genre / Thème</label>
-            <input id="genre" placeholder="Genre ou thème">
-        </div>
-
-        <div>
-            <label>Emplacement</label>
-            <input id="location" placeholder="Exemple : Étagère 2">
-        </div>
+        <button onclick="searchLocal()">🔎 Rechercher</button>
+        <button class="secondary" onclick="clearLocalSearch()">Effacer</button>
+        <div id="localResults"></div>
     </div>
 
-    <label>Autres informations</label>
-    <textarea id="otherInfo" placeholder="Ajoute ici toutes les autres informations utiles..."></textarea>
+    <div class="panel">
+        <h2>🌐 Rechercher un document sur Internet</h2>
+        <p>Recherche bibliographique avec les informations connues. Le code-barres physique n'est pas une référence bibliographique universelle.</p>
 
-    <label>Informations supplémentaires personnalisées</label>
-    <div id="customFields"></div>
+        <div class="grid">
+            <div><label>Titre</label><input id="webTitle" placeholder="Titre"></div>
+            <div><label>Auteur</label><input id="webAuthor" placeholder="Auteur"></div>
+            <div><label>Éditeur</label><input id="webPublisher" placeholder="Éditeur"></div>
+            <div><label>Collection</label><input id="webCollection" placeholder="Collection"></div>
+            <div><label>Année</label><input id="webYear" placeholder="Année"></div>
+            <div><label>Autre information</label><input id="webOther" placeholder="Mot-clé"></div>
+        </div>
 
-    <button class="secondary" onclick="addCustomField()">＋ Ajouter un champ personnalisé</button>
+        <button onclick="searchOnline()">🌐 Rechercher sur Internet</button>
+        <button class="secondary" onclick="clearOnlineSearch()">Effacer</button>
+        <div id="onlineResults"></div>
+    </div>
+</section>
 
-    <hr>
+<!-- PAGE AJOUT -->
+<section id="page-ajout" class="page">
+    <div class="panel" id="formPanel">
+        <h2 id="formTitle">➕ Ajouter un document</h2>
+        <input type="hidden" id="editId">
 
-    <button onclick="saveBook()">💾 Enregistrer le document</button>
-    <button class="secondary" onclick="resetForm()">Annuler</button>
-</div>
+        <div class="grid">
+            <div>
+                <label>Code-barres</label>
+                <input id="barcode" placeholder="Code-barres de l'exemplaire">
+            </div>
+            <div><label>Titre *</label><input id="title" placeholder="Titre du document"></div>
+            <div><label>Auteur</label><input id="author" placeholder="Auteur"></div>
+            <div><label>Éditeur</label><input id="publisher" placeholder="Éditeur"></div>
+            <div><label>Année de publication</label><input id="year" placeholder="Année"></div>
+            <div><label>Collection</label><input id="collection" placeholder="Collection"></div>
+            <div><label>Tome / Volume</label><input id="volume" placeholder="Numéro du tome"></div>
+            <div><label>Nombre de pages</label><input id="pages" type="number" min="0"></div>
+            <div><label>Langue</label><input id="language" placeholder="Langue"></div>
+            <div><label>Illustrateur</label><input id="illustrator" placeholder="Illustrateur"></div>
+            <div><label>Genre / Thème</label><input id="genre" placeholder="Genre ou thème"></div>
+            <div><label>Emplacement</label><input id="location" placeholder="Exemple : Étagère 2"></div>
+        </div>
 
-<!-- CATALOGUE -->
-<div class="panel">
-    <h2>📖 Mon catalogue</h2>
+        <label>Autres informations</label>
+        <textarea id="otherInfo" placeholder="Autres informations utiles..."></textarea>
 
-    <label>Rechercher dans toute ma médiathèque</label>
-    <input id="catalogSearch" placeholder="ISBN, titre, auteur, éditeur, année, collection..." oninput="displayBooks()">
+        <label>Informations supplémentaires personnalisées</label>
+        <div id="customFields"></div>
+        <button class="secondary" onclick="addCustomField()">＋ Ajouter un champ personnalisé</button>
 
-    <div id="bookList"></div>
-</div>
+        <hr>
+        <button onclick="saveBook()">💾 Enregistrer le document</button>
+        <button class="secondary" onclick="resetForm()">Annuler</button>
+    </div>
+</section>
 
-<!-- HISTORIQUE -->
-<div class="panel">
-    <h2>📋 Historique des emprunts</h2>
-    <div id="historyList"></div>
-</div>
+<!-- PAGE CATALOGUE -->
+<section id="page-catalogue" class="page">
+    <div class="panel">
+        <h2>📚 Mon catalogue</h2>
+        <label>Rechercher dans tous les documents</label>
+        <input id="catalogSearch" placeholder="Code-barres, titre, auteur, éditeur..."
+               oninput="displayBooks()">
+        <div id="bookList"></div>
+    </div>
+</section>
+
+<!-- PAGE RESERVATIONS -->
+<section id="page-reservations" class="page">
+    <div class="panel">
+        <h2>📌 Mes réservations</h2>
+        <p>Les personnes peuvent réserver un document déjà emprunté. La première personne de la liste est prioritaire lorsque le document revient.</p>
+        <div id="reservationList"></div>
+    </div>
+</section>
+
+<!-- PAGE HISTORIQUE -->
+<section id="page-historique" class="page">
+    <div class="panel">
+        <h2>📋 Historique des emprunts et réservations</h2>
+        <div id="historyList"></div>
+    </div>
+</section>
 
 </div>
 
@@ -380,483 +232,667 @@ hr {
 let books = JSON.parse(localStorage.getItem("mesLivres") || "[]");
 let history = JSON.parse(localStorage.getItem("historique") || "[]");
 
-function saveData() {
-    localStorage.setItem("mesLivres", JSON.stringify(books));
-    localStorage.setItem("historique", JSON.stringify(history));
+function showPage(name,button){
+    document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+    document.getElementById("page-"+name).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    if(button) button.classList.add("active");
+
+    if(name==="catalogue") displayBooks();
+    if(name==="reservations") displayReservations();
+    if(name==="historique") displayHistory();
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openPage(name){
+    const button=document.querySelector('nav button[data-page="'+name+'"]');
+    showPage(name,button);
+}
+
+function showMessage(text){
+    const message=document.getElementById("message");
+    message.textContent=text;
+    setTimeout(()=>{if(message.textContent===text)message.textContent="";},3500);
+}
+
+function saveData(){
+    localStorage.setItem("mesLivres",JSON.stringify(books));
+    localStorage.setItem("historique",JSON.stringify(history));
     updateStats();
     displayBooks();
+    displayReservations();
     displayHistory();
 }
 
-function showMessage(text) {
-    const message = document.getElementById("message");
-    message.textContent = text;
-    setTimeout(() => {
-        if (message.textContent === text) message.textContent = "";
-    }, 3500);
+function updateStats(){
+    document.getElementById("total").textContent=books.length;
+    document.getElementById("available").textContent=books.filter(b=>!b.borrowed&&!b.reservedFor).length;
+    document.getElementById("borrowed").textContent=books.filter(b=>b.borrowed).length;
+    document.getElementById("reservationsCount").textContent=
+        books.reduce((n,b)=>n+(b.reservations||[]).length+(b.reservedFor?1:0),0);
+    document.getElementById("loans").textContent=history.filter(h=>h.action==="Emprunt").length;
 }
 
-function updateStats() {
-    document.getElementById("total").textContent = books.length;
+function addCustomField(name="",value=""){
+    const container=document.getElementById("customFields");
+    const div=document.createElement("div");
+    div.className="grid";
 
-    document.getElementById("available").textContent =
-        books.filter(book => !book.borrowed).length;
+    const nameInput=document.createElement("input");
+    nameInput.placeholder="Nom de l'information";
+    nameInput.value=name;
 
-    document.getElementById("borrowed").textContent =
-        books.filter(book => book.borrowed).length;
+    const valueInput=document.createElement("input");
+    valueInput.placeholder="Valeur";
+    valueInput.value=value;
 
-    document.getElementById("loans").textContent = history.length;
-}
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.className="danger";
+    remove.textContent="Supprimer";
+    remove.onclick=()=>div.remove();
 
-function addCustomField(name = "", value = "") {
-    const container = document.getElementById("customFields");
-
-    const div = document.createElement("div");
-    div.className = "grid";
-
-    const nameInput = document.createElement("input");
-    nameInput.placeholder = "Nom de l'information";
-    nameInput.value = name;
-
-    const valueInput = document.createElement("input");
-    valueInput.placeholder = "Valeur";
-    valueInput.value = value;
-
-    const removeButton = document.createElement("button");
-    removeButton.type = "button";
-    removeButton.className = "danger";
-    removeButton.textContent = "Supprimer";
-    removeButton.onclick = () => div.remove();
-
-    div.append(nameInput, valueInput, removeButton);
+    div.append(nameInput,valueInput,remove);
     container.appendChild(div);
 }
 
-function getCustomFields() {
+function getCustomFields(){
     return Array.from(document.querySelectorAll("#customFields > div"))
-        .map(div => {
-            const inputs = div.querySelectorAll("input");
-            return {
-                name: inputs[0].value.trim(),
-                value: inputs[1].value.trim()
-            };
-        })
-        .filter(field => field.name || field.value);
+        .map(div=>{
+            const inputs=div.querySelectorAll("input");
+            return {name:inputs[0].value.trim(),value:inputs[1].value.trim()};
+        }).filter(f=>f.name||f.value);
 }
 
-function saveBook() {
-    const id = document.getElementById("editId").value;
-    const title = document.getElementById("title").value.trim();
+function getFormValue(id){
+    return document.getElementById(id).value.trim();
+}
 
-    if (!title) {
-        alert("Le titre est obligatoire.");
+function saveBook(){
+    const id=getFormValue("editId");
+    const title=getFormValue("title");
+    const barcode=getFormValue("barcode");
+
+    if(!title){alert("Le titre est obligatoire.");return;}
+
+    if(barcode && books.some(b=>String(b.barcode||"").toLowerCase()===barcode.toLowerCase() && b.id!==Number(id))){
+        alert("Ce code-barres est déjà utilisé par un autre document.");
         return;
     }
 
-    const book = {
-        id: id ? Number(id) : Date.now(),
-        isbn: document.getElementById("isbn").value.trim(),
+    const old=id?books.find(b=>b.id===Number(id)):null;
+
+    const book={
+        id:id?Number(id):Date.now(),
+        barcode,
         title,
-        author: document.getElementById("author").value.trim(),
-        publisher: document.getElementById("publisher").value.trim(),
-        year: document.getElementById("year").value.trim(),
-        collection: document.getElementById("collection").value.trim(),
-        volume: document.getElementById("volume").value.trim(),
-        pages: document.getElementById("pages").value.trim(),
-        language: document.getElementById("language").value.trim(),
-        illustrator: document.getElementById("illustrator").value.trim(),
-        genre: document.getElementById("genre").value.trim(),
-        location: document.getElementById("location").value.trim(),
-        otherInfo: document.getElementById("otherInfo").value.trim(),
-        customFields: getCustomFields(),
-        borrowed: false,
-        borrower: "",
-        borrowDate: "",
-        returnDate: ""
+        author:getFormValue("author"),
+        publisher:getFormValue("publisher"),
+        year:getFormValue("year"),
+        collection:getFormValue("collection"),
+        volume:getFormValue("volume"),
+        pages:getFormValue("pages"),
+        language:getFormValue("language"),
+        illustrator:getFormValue("illustrator"),
+        genre:getFormValue("genre"),
+        location:getFormValue("location"),
+        otherInfo:getFormValue("otherInfo"),
+        customFields:getCustomFields(),
+        borrowed:old?old.borrowed:false,
+        borrower:old?old.borrower:"",
+        borrowDate:old?old.borrowDate:"",
+        returnDate:old?old.returnDate:"",
+        reservations:old?(old.reservations||[]):[],
+        reservedFor:old?(old.reservedFor||null):null
     };
 
-    if (id) {
-        const oldBook = books.find(b => b.id === Number(id));
-
-        if (oldBook) {
-            book.borrowed = oldBook.borrowed;
-            book.borrower = oldBook.borrower;
-            book.borrowDate = oldBook.borrowDate;
-            book.returnDate = oldBook.returnDate;
-
-            books = books.map(b => b.id === Number(id) ? book : b);
-        }
+    if(old){
+        books=books.map(b=>b.id===old.id?book:b);
         showMessage("Document modifié !");
-    } else {
+    }else{
         books.push(book);
         showMessage("Document ajouté !");
     }
 
     resetForm();
     saveData();
+    openPage("catalogue");
 }
 
-function resetForm() {
-    document.getElementById("editId").value = "";
-    document.getElementById("formTitle").textContent = "➕ Ajouter un document";
+function resetForm(){
+    document.getElementById("editId").value="";
+    document.getElementById("formTitle").textContent="➕ Ajouter un document";
 
-    [
-        "isbn", "title", "author", "publisher", "year",
-        "collection", "volume", "pages", "language",
-        "illustrator", "genre", "location", "otherInfo"
-    ].forEach(id => document.getElementById(id).value = "");
+    ["barcode","title","author","publisher","year","collection","volume",
+     "pages","language","illustrator","genre","location","otherInfo"]
+    .forEach(id=>document.getElementById(id).value="");
 
-    document.getElementById("customFields").innerHTML = "";
+    document.getElementById("customFields").innerHTML="";
 }
 
-function editBook(id) {
-    const book = books.find(b => b.id === id);
-    if (!book) return;
+function editBook(id){
+    const book=books.find(b=>b.id===id);
+    if(!book)return;
 
-    document.getElementById("editId").value = book.id;
-    document.getElementById("formTitle").textContent = "✏️ Modifier le document";
+    document.getElementById("editId").value=book.id;
+    document.getElementById("formTitle").textContent="✏️ Modifier le document";
 
-    const fields = [
-        "isbn", "title", "author", "publisher", "year",
-        "collection", "volume", "pages", "language",
-        "illustrator", "genre", "location", "otherInfo"
-    ];
+    ["barcode","title","author","publisher","year","collection","volume",
+     "pages","language","illustrator","genre","location","otherInfo"]
+    .forEach(field=>document.getElementById(field).value=book[field]||"");
 
-    fields.forEach(field => {
-        document.getElementById(field).value = book[field] || "";
-    });
+    document.getElementById("customFields").innerHTML="";
+    (book.customFields||[]).forEach(f=>addCustomField(f.name,f.value));
 
-    document.getElementById("customFields").innerHTML = "";
-
-    (book.customFields || []).forEach(field => {
-        addCustomField(field.name, field.value);
-    });
-
-    document.getElementById("formPanel").scrollIntoView({
-        behavior: "smooth"
-    });
+    openPage("ajout");
 }
 
-function deleteBook(id) {
-    if (!confirm("Supprimer définitivement ce document ?")) return;
-
-    books = books.filter(book => book.id !== id);
+function deleteBook(id){
+    if(!confirm("Supprimer définitivement ce document et ses réservations ?"))return;
+    books=books.filter(b=>b.id!==id);
     saveData();
     showMessage("Document supprimé.");
 }
 
-function borrowBook(id) {
-    const book = books.find(b => b.id === id);
-    if (!book || book.borrowed) return;
-
-    const borrower = prompt("Nom de la personne qui emprunte le document :");
-    if (!borrower || !borrower.trim()) return;
-
-    book.borrowed = true;
-    book.borrower = borrower.trim();
-    book.borrowDate = new Date().toLocaleDateString("fr-FR");
-
+function addHistory(book,action,person){
     history.unshift({
-        title: book.title,
-        borrower: book.borrower,
-        action: "Emprunt",
-        date: book.borrowDate
+        title:book.title,
+        barcode:book.barcode||"",
+        borrower:person||"",
+        action,
+        date:new Date().toLocaleString("fr-FR")
     });
+}
 
+function borrowBook(id){
+    const book=books.find(b=>b.id===id);
+    if(!book||book.borrowed||book.reservedFor)return;
+
+    const borrower=prompt("Nom de la personne qui emprunte le document :");
+    if(!borrower||!borrower.trim())return;
+
+    book.borrowed=true;
+    book.borrower=borrower.trim();
+    book.borrowDate=new Date().toLocaleDateString("fr-FR");
+    addHistory(book,"Emprunt",book.borrower);
     saveData();
     showMessage("Emprunt enregistré !");
 }
 
-function returnBook(id) {
-    const book = books.find(b => b.id === id);
-    if (!book || !book.borrowed) return;
+function reserveBook(id){
+    const book=books.find(b=>b.id===id);
+    if(!book||!book.borrowed)return;
 
-    const date = new Date().toLocaleDateString("fr-FR");
+    const name=prompt("Nom de la personne qui souhaite réserver ce document :");
+    if(!name||!name.trim())return;
 
-    history.unshift({
-        title: book.title,
-        borrower: book.borrower,
-        action: "Retour",
-        date
-    });
+    const person=name.trim();
+    book.reservations=book.reservations||[];
 
-    book.borrowed = false;
-    book.returnDate = date;
-    book.borrower = "";
-    book.borrowDate = "";
-
-    saveData();
-    showMessage("Retour enregistré !");
-}
-
-function displayBooks() {
-    const list = document.getElementById("bookList");
-    const query = document.getElementById("catalogSearch").value.toLowerCase().trim();
-
-    list.innerHTML = "";
-
-    const filtered = books.filter(book => {
-        const content = JSON.stringify(book).toLowerCase();
-        return content.includes(query);
-    });
-
-    if (filtered.length === 0) {
-        list.textContent = "Aucun document trouvé.";
+    if((book.reservedFor&&book.reservedFor.name.toLowerCase()===person.toLowerCase())||
+       book.reservations.some(r=>r.name.toLowerCase()===person.toLowerCase())){
+        alert("Cette personne a déjà réservé ce document.");
         return;
     }
 
-    filtered.forEach(book => {
-        const div = document.createElement("div");
-        div.className = "book";
+    book.reservations.push({name:person,date:new Date().toLocaleDateString("fr-FR")});
+    addHistory(book,"Réservation",person);
+    saveData();
+    showMessage("Réservation enregistrée !");
+}
 
-        const title = document.createElement("h3");
-        title.textContent = book.title || "Sans titre";
+function returnBook(id){
+    const book=books.find(b=>b.id===id);
+    if(!book||!book.borrowed)return;
+
+    const oldBorrower=book.borrower;
+    book.borrowed=false;
+    book.returnDate=new Date().toLocaleDateString("fr-FR");
+    book.borrower="";
+    book.borrowDate="";
+    addHistory(book,"Retour",oldBorrower);
+
+    passToNextReservation(book);
+    saveData();
+    showMessage(book.reservedFor
+        ?"Retour enregistré. Le document est réservé pour "+book.reservedFor.name+"."
+        :"Retour enregistré !");
+}
+
+function passToNextReservation(book){
+    book.reservations=book.reservations||[];
+    if(book.reservations.length>0){
+        book.reservedFor=book.reservations.shift();
+    }else{
+        book.reservedFor=null;
+    }
+}
+
+function pickupReservedBook(id){
+    const book=books.find(b=>b.id===id);
+    if(!book||!book.reservedFor||book.borrowed)return;
+
+    const name=prompt("Nom de la personne qui vient récupérer le document :");
+    if(!name||name.trim().toLowerCase()!==book.reservedFor.name.toLowerCase()){
+        alert("Ce document est réservé à "+book.reservedFor.name+".");
+        return;
+    }
+
+    const person=book.reservedFor.name;
+    book.reservedFor=null;
+    book.borrowed=true;
+    book.borrower=person;
+    book.borrowDate=new Date().toLocaleDateString("fr-FR");
+    addHistory(book,"Emprunt après réservation",person);
+    saveData();
+    showMessage("Réservation récupérée et emprunt enregistré !");
+}
+
+function cancelReservation(id,name){
+    const book=books.find(b=>b.id===id);
+    if(!book)return;
+
+    if(book.reservedFor&&book.reservedFor.name===name){
+        book.reservedFor=null;
+        passToNextReservation(book);
+    }else{
+        book.reservations=(book.reservations||[]).filter(r=>r.name!==name);
+    }
+
+    addHistory(book,"Annulation de réservation",name);
+    saveData();
+    showMessage("Réservation annulée.");
+}
+
+function releaseReservation(id){
+    const book=books.find(b=>b.id===id);
+    if(!book||!book.reservedFor)return;
+
+    if(!confirm("Libérer la réservation de "+book.reservedFor.name+" ?"))return;
+    const name=book.reservedFor.name;
+    book.reservedFor=null;
+    passToNextReservation(book);
+    addHistory(book,"Réservation libérée",name);
+    saveData();
+}
+
+function displayBooks(){
+    const list=document.getElementById("bookList");
+    if(!list)return;
+    const query=(document.getElementById("catalogSearch")?.value||"").toLowerCase().trim();
+    list.innerHTML="";
+
+    const filtered=books.filter(book=>JSON.stringify(book).toLowerCase().includes(query));
+
+    if(!filtered.length){
+        list.textContent="Aucun document trouvé.";
+        return;
+    }
+
+    filtered.forEach(book=>{
+        const div=document.createElement("div");
+        div.className="book";
+
+        const title=document.createElement("h3");
+        title.textContent=book.title||"Sans titre";
         div.appendChild(title);
 
-        const details = [
-            ["ISBN", book.isbn],
-            ["Auteur", book.author],
-            ["Éditeur", book.publisher],
-            ["Année", book.year],
-            ["Collection", book.collection],
-            ["Tome / Volume", book.volume],
-            ["Pages", book.pages],
-            ["Langue", book.language],
-            ["Illustrateur", book.illustrator],
-            ["Genre / Thème", book.genre],
-            ["Emplacement", book.location],
-            ["Autres informations", book.otherInfo]
+        const details=[
+            ["Code-barres",book.barcode],
+            ["Auteur",book.author],
+            ["Éditeur",book.publisher],
+            ["Année",book.year],
+            ["Collection",book.collection],
+            ["Tome / Volume",book.volume],
+            ["Pages",book.pages],
+            ["Langue",book.language],
+            ["Illustrateur",book.illustrator],
+            ["Genre / Thème",book.genre],
+            ["Emplacement",book.location],
+            ["Autres informations",book.otherInfo]
         ];
 
-        details.forEach(([label, value]) => {
-            if (value) {
-                const p = document.createElement("p");
-                p.textContent = label + " : " + value;
+        details.forEach(([label,value])=>{
+            if(value){
+                const p=document.createElement("p");
+                p.textContent=label+" : "+value;
                 div.appendChild(p);
             }
         });
 
-        (book.customFields || []).forEach(field => {
-            if (field.name || field.value) {
-                const p = document.createElement("p");
-                p.textContent = field.name + " : " + field.value;
+        (book.customFields||[]).forEach(f=>{
+            if(f.name||f.value){
+                const p=document.createElement("p");
+                p.textContent=f.name+" : "+f.value;
                 div.appendChild(p);
             }
         });
 
-        const status = document.createElement("p");
-        status.textContent = book.borrowed
-            ? "🔴 Emprunté par " + book.borrower
-            : "🟢 Disponible";
+        const status=document.createElement("p");
+        if(book.borrowed){
+            status.textContent="🔴 Emprunté par "+book.borrower;
+        }else if(book.reservedFor){
+            status.textContent="🟠 Réservé pour "+book.reservedFor.name;
+        }else{
+            status.textContent="🟢 Disponible";
+        }
         div.appendChild(status);
 
-        if (book.borrowed) {
-            const button = document.createElement("button");
-            button.className = "success";
-            button.textContent = "↩ Rendre";
-            button.onclick = () => returnBook(book.id);
-            div.appendChild(button);
-        } else {
-            const button = document.createElement("button");
-            button.textContent = "📤 Emprunter";
-            button.onclick = () => borrowBook(book.id);
-            div.appendChild(button);
+        if(book.borrowed){
+            const reserve=document.createElement("button");
+            reserve.textContent="📌 Réserver";
+            reserve.onclick=()=>reserveBook(book.id);
+            div.appendChild(reserve);
+
+            const ret=document.createElement("button");
+            ret.className="success";
+            ret.textContent="↩ Rendre";
+            ret.onclick=()=>returnBook(book.id);
+            div.appendChild(ret);
+        }else if(book.reservedFor){
+            const pickup=document.createElement("button");
+            pickup.className="success";
+            pickup.textContent="✔ Remettre au réservataire";
+            pickup.onclick=()=>pickupReservedBook(book.id);
+            div.appendChild(pickup);
+
+            const release=document.createElement("button");
+            release.className="secondary";
+            release.textContent="Libérer la réservation";
+            release.onclick=()=>releaseReservation(book.id);
+            div.appendChild(release);
+        }else{
+            const borrow=document.createElement("button");
+            borrow.textContent="📤 Emprunter";
+            borrow.onclick=()=>borrowBook(book.id);
+            div.appendChild(borrow);
         }
 
-        const edit = document.createElement("button");
-        edit.className = "secondary";
-        edit.textContent = "✏️ Modifier";
-        edit.onclick = () => editBook(book.id);
+        const edit=document.createElement("button");
+        edit.className="secondary";
+        edit.textContent="✏️ Modifier";
+        edit.onclick=()=>editBook(book.id);
         div.appendChild(edit);
 
-        const remove = document.createElement("button");
-        remove.className = "danger";
-        remove.textContent = "🗑 Supprimer";
-        remove.onclick = () => deleteBook(book.id);
+        const remove=document.createElement("button");
+        remove.className="danger";
+        remove.textContent="🗑 Supprimer";
+        remove.onclick=()=>deleteBook(book.id);
         div.appendChild(remove);
 
         list.appendChild(div);
     });
 }
 
-function displayHistory() {
-    const list = document.getElementById("historyList");
-    list.innerHTML = "";
+function displayReservations(){
+    const list=document.getElementById("reservationList");
+    if(!list)return;
+    list.innerHTML="";
+    let found=false;
 
-    if (history.length === 0) {
-        list.textContent = "Aucun emprunt enregistré.";
+    books.forEach(book=>{
+        const queue=book.reservations||[];
+        if(!book.reservedFor&&!queue.length)return;
+        found=true;
+
+        const div=document.createElement("div");
+        div.className="book";
+
+        const title=document.createElement("h3");
+        title.textContent=book.title;
+        div.appendChild(title);
+
+        if(book.reservedFor){
+            const p=document.createElement("p");
+            p.textContent="📌 Prioritaire : "+book.reservedFor.name;
+            div.appendChild(p);
+
+            const cancel=document.createElement("button");
+            cancel.className="danger";
+            cancel.textContent="Annuler cette réservation";
+            cancel.onclick=()=>cancelReservation(book.id,book.reservedFor.name);
+            div.appendChild(cancel);
+        }
+
+        if(queue.length){
+            const heading=document.createElement("p");
+            heading.textContent="Personnes suivantes dans la file :";
+            div.appendChild(heading);
+
+            queue.forEach((r,index)=>{
+                const p=document.createElement("p");
+                p.textContent=(index+1)+". "+r.name+" — "+r.date;
+                div.appendChild(p);
+
+                const cancel=document.createElement("button");
+                cancel.className="danger";
+                cancel.textContent="Annuler";
+                cancel.onclick=()=>cancelReservation(book.id,r.name);
+                div.appendChild(cancel);
+            });
+        }
+
+        list.appendChild(div);
+    });
+
+    if(!found)list.textContent="Aucune réservation pour le moment.";
+}
+
+function displayHistory(){
+    const list=document.getElementById("historyList");
+    if(!list)return;
+    list.innerHTML="";
+
+    if(!history.length){
+        list.textContent="Aucun historique enregistré.";
         return;
     }
 
-    history.forEach(item => {
-        const div = document.createElement("div");
-        div.className = "result";
-
-        const p = document.createElement("p");
-        p.textContent =
-            item.action + " : " + item.title +
-            " — " + item.borrower +
-            " — " + item.date;
-
+    history.forEach(item=>{
+        const div=document.createElement("div");
+        div.className="result";
+        const p=document.createElement("p");
+        p.textContent=item.action+" : "+item.title+
+            (item.barcode?" — Code-barres : "+item.barcode:"")+
+            (item.borrower?" — "+item.borrower:"")+
+            " — "+item.date;
         div.appendChild(p);
         list.appendChild(div);
     });
 }
 
-// RECHERCHE INTERNET
-async function searchOnline() {
-    const criteria = {
-        isbn: document.getElementById("searchISBN").value.trim(),
-        title: document.getElementById("searchTitle").value.trim(),
-        author: document.getElementById("searchAuthor").value.trim(),
-        publisher: document.getElementById("searchPublisher").value.trim(),
-        collection: document.getElementById("searchCollection").value.trim(),
-        year: document.getElementById("searchYear").value.trim(),
-        other: document.getElementById("searchOther").value.trim()
+/* RECHERCHE LOCALE : UN SEUL CHAMP SUFFIT */
+function searchLocal(){
+    const criteria={
+        barcode:document.getElementById("searchBarcode").value.trim().toLowerCase(),
+        title:document.getElementById("localTitle").value.trim().toLowerCase(),
+        author:document.getElementById("localAuthor").value.trim().toLowerCase(),
+        publisher:document.getElementById("localPublisher").value.trim().toLowerCase(),
+        year:document.getElementById("localYear").value.trim().toLowerCase(),
+        collection:document.getElementById("localCollection").value.trim().toLowerCase(),
+        genre:document.getElementById("localGenre").value.trim().toLowerCase()
     };
 
-    if (!Object.values(criteria).some(Boolean)) {
-        alert("Remplis au moins un champ pour effectuer une recherche.");
+    if(!Object.values(criteria).some(Boolean)){
+        alert("Saisis au moins une information pour rechercher.");
         return;
     }
 
-    const results = document.getElementById("onlineResults");
-    results.innerHTML = "<p>Recherche en cours...</p>";
+    const matches=books.filter(book=>{
+        return Object.entries(criteria).every(([key,value])=>{
+            if(!value)return true;
+            return String(book[key]||"").toLowerCase().includes(value);
+        });
+    });
 
-    const queries = [];
+    const results=document.getElementById("localResults");
+    results.innerHTML="";
 
-    if (criteria.isbn) {
-        queries.push("isbn:" + criteria.isbn);
-    }
-    if (criteria.title) {
-        queries.push("title:" + criteria.title);
-    }
-    if (criteria.author) {
-        queries.push("author:" + criteria.author);
-    }
-    if (criteria.publisher) {
-        queries.push("publisher:" + criteria.publisher);
-    }
-    if (criteria.collection) {
-        queries.push("series:" + criteria.collection);
-    }
-    if (criteria.year) {
-        queries.push("first_publish_year:" + criteria.year);
-    }
-    if (criteria.other) {
-        queries.push(criteria.other);
+    const heading=document.createElement("h3");
+    heading.textContent=matches.length+" document(s) trouvé(s)";
+    results.appendChild(heading);
+
+    if(!matches.length){
+        const p=document.createElement("p");
+        p.textContent="Aucun document trouvé dans ton catalogue.";
+        results.appendChild(p);
+        return;
     }
 
-    try {
-        const allResults = new Map();
+    matches.forEach(book=>{
+        const div=document.createElement("div");
+        div.className="book search-highlight";
 
-        for (const query of queries) {
-            const url = "https://openlibrary.org/search.json?q=" +
-                encodeURIComponent(query) + "&limit=30";
+        const title=document.createElement("h3");
+        title.textContent=book.title;
+        div.appendChild(title);
 
-            const response = await fetch(url);
+        const p=document.createElement("p");
+        p.textContent="Code-barres : "+(book.barcode||"Non renseigné")+
+            " — Auteur : "+(book.author||"Inconnu");
+        div.appendChild(p);
 
-            if (!response.ok) continue;
+        const status=document.createElement("p");
+        status.textContent=book.borrowed?"🔴 Emprunté par "+book.borrower:
+            book.reservedFor?"🟠 Réservé pour "+book.reservedFor.name:"🟢 Disponible";
+        div.appendChild(status);
 
-            const data = await response.json();
+        const button=document.createElement("button");
+        button.textContent="Voir dans le catalogue";
+        button.onclick=()=>{
+            document.getElementById("catalogSearch").value=book.barcode||book.title;
+            openPage("catalogue");
+            displayBooks();
+        };
+        div.appendChild(button);
+        results.appendChild(div);
+    });
+}
 
-            (data.docs || []).forEach(doc => {
-                const key = doc.key || doc.title + "|" + (doc.author_name || []).join(",");
-                allResults.set(key, doc);
-            });
-        }
+function quickBarcodeSearch(){
+    const code=document.getElementById("quickBarcode").value.trim();
+    if(!code){alert("Saisis un code-barres.");return;}
+    document.getElementById("searchBarcode").value=code;
+    ["localTitle","localAuthor","localPublisher","localYear","localCollection","localGenre"]
+        .forEach(id=>document.getElementById(id).value="");
+    openPage("recherche");
+    searchLocal();
+}
 
-        results.innerHTML = "";
+function clearLocalSearch(){
+    ["searchBarcode","localTitle","localAuthor","localPublisher","localYear","localCollection","localGenre"]
+        .forEach(id=>document.getElementById(id).value="");
+    document.getElementById("localResults").innerHTML="";
+}
 
-        const documents = Array.from(allResults.values()).slice(0, 100);
+/* RECHERCHE INTERNET */
+async function searchOnline(){
+    const criteria={
+        title:document.getElementById("webTitle").value.trim(),
+        author:document.getElementById("webAuthor").value.trim(),
+        publisher:document.getElementById("webPublisher").value.trim(),
+        collection:document.getElementById("webCollection").value.trim(),
+        year:document.getElementById("webYear").value.trim(),
+        other:document.getElementById("webOther").value.trim()
+    };
 
-        if (documents.length === 0) {
-            results.textContent = "Aucun document trouvé. Tu peux quand même l'ajouter manuellement.";
+    if(!Object.values(criteria).some(Boolean)){
+        alert("Remplis au moins un champ.");
+        return;
+    }
+
+    const results=document.getElementById("onlineResults");
+    results.innerHTML="<p>Recherche en cours...</p>";
+
+    const terms=[];
+    if(criteria.title)terms.push("title:"+criteria.title);
+    if(criteria.author)terms.push("author:"+criteria.author);
+    if(criteria.publisher)terms.push("publisher:"+criteria.publisher);
+    if(criteria.collection)terms.push(criteria.collection);
+    if(criteria.year)terms.push("first_publish_year:"+criteria.year);
+    if(criteria.other)terms.push(criteria.other);
+
+    try{
+        const query=terms.join(" ");
+        const url="https://openlibrary.org/search.json?q="+encodeURIComponent(query)+"&limit=30";
+        const response=await fetch(url);
+        if(!response.ok)throw new Error("Recherche impossible");
+
+        const data=await response.json();
+        results.innerHTML="";
+
+        const docs=data.docs||[];
+        const heading=document.createElement("h3");
+        heading.textContent=docs.length+" résultat(s) trouvé(s)";
+        results.appendChild(heading);
+
+        if(!docs.length){
+            results.append("Aucun document trouvé. Tu peux l'ajouter manuellement.");
             return;
         }
 
-        const heading = document.createElement("h3");
-        heading.textContent = documents.length + " résultat(s) trouvé(s)";
-        results.appendChild(heading);
+        docs.forEach(doc=>{
+            const div=document.createElement("div");
+            div.className="result";
 
-        documents.forEach(doc => {
-            const div = document.createElement("div");
-            div.className = "result";
-
-            const title = document.createElement("h3");
-            title.textContent = doc.title || "Titre inconnu";
+            const title=document.createElement("h3");
+            title.textContent=doc.title||"Titre inconnu";
             div.appendChild(title);
 
-            const details = [
-                "Auteur : " + ((doc.author_name || []).join(", ") || "Inconnu"),
-                "Éditeur : " + ((doc.publisher || []).slice(0, 3).join(", ") || "Inconnu"),
-                "Année : " + (doc.first_publish_year || "Inconnue"),
-                "ISBN : " + ((doc.isbn || []).slice(0, 3).join(", ") || "Inconnu"),
-                "Collection : " + ((doc.series || []).join(", ") || "Non renseignée")
-            ];
-
-            details.forEach(detail => {
-                const p = document.createElement("p");
-                p.textContent = detail;
+            [
+                "Auteur : "+((doc.author_name||[]).join(", ")||"Inconnu"),
+                "Éditeur : "+((doc.publisher||[]).slice(0,3).join(", ")||"Inconnu"),
+                "Année : "+(doc.first_publish_year||"Inconnue"),
+                "ISBN : "+((doc.isbn||[]).slice(0,3).join(", ")||"Inconnu")
+            ].forEach(detail=>{
+                const p=document.createElement("p");
+                p.textContent=detail;
                 div.appendChild(p);
             });
 
-            const choose = document.createElement("button");
-            choose.textContent = "✔ Sélectionner et vérifier";
-            choose.onclick = () => fillFormFromResult(doc);
-
+            const choose=document.createElement("button");
+            choose.textContent="✔ Sélectionner et vérifier";
+            choose.onclick=()=>fillFormFromResult(doc);
             div.appendChild(choose);
             results.appendChild(div);
         });
-
-    } catch (error) {
-        results.innerHTML =
-            "Impossible de contacter le service de recherche. Vérifie ta connexion Internet.";
+    }catch(error){
+        results.textContent="Impossible de contacter le service de recherche. Vérifie ta connexion Internet.";
     }
 }
 
-function fillFormFromResult(doc) {
-    const set = (id, value) => {
-        document.getElementById(id).value = value || "";
-    };
-
-    set("isbn", (doc.isbn || [])[0]);
-    set("title", doc.title);
-    set("author", (doc.author_name || []).join(", "));
-    set("publisher", (doc.publisher || [])[0]);
-    set("year", doc.first_publish_year);
-    set("collection", (doc.series || []).join(", "));
-    set("pages", doc.number_of_pages_median);
-
-    document.getElementById("formPanel").scrollIntoView({
-        behavior: "smooth"
-    });
-
-    showMessage("Informations récupérées. Vérifie-les avant d'enregistrer.");
+function fillFormFromResult(doc){
+    const set=(id,value)=>document.getElementById(id).value=value||"";
+    set("title",doc.title);
+    set("author",(doc.author_name||[]).join(", "));
+    set("publisher",(doc.publisher||[])[0]);
+    set("year",doc.first_publish_year);
+    set("pages",doc.number_of_pages_median);
+    openPage("ajout");
+    showMessage("Informations récupérées. Vérifie-les et ajoute le code-barres de ton exemplaire.");
 }
 
-function clearOnlineSearch() {
-    [
-        "searchISBN", "searchTitle", "searchAuthor",
-        "searchPublisher", "searchCollection",
-        "searchYear", "searchOther"
-    ].forEach(id => document.getElementById(id).value = "");
-
-    document.getElementById("onlineResults").innerHTML = "";
+function clearOnlineSearch(){
+    ["webTitle","webAuthor","webPublisher","webCollection","webYear","webOther"]
+        .forEach(id=>document.getElementById(id).value="");
+    document.getElementById("onlineResults").innerHTML="";
 }
 
-// INITIALISATION
-books = books.map(book => ({
+/* CONSERVATION DES ANCIENNES DONNÉES */
+books=books.map(book=>({
     ...book,
-    customFields: book.customFields || [],
-    borrowed: book.borrowed || false,
-    borrower: book.borrower || "",
-    borrowDate: book.borrowDate || "",
-    returnDate: book.returnDate || ""
+    barcode:book.barcode||"",
+    customFields:book.customFields||[],
+    borrowed:book.borrowed||false,
+    borrower:book.borrower||"",
+    borrowDate:book.borrowDate||"",
+    returnDate:book.returnDate||"",
+    reservations:book.reservations||[],
+    reservedFor:book.reservedFor||null
 }));
 
 saveData();
 </script>
-
 </body>
 </html>
