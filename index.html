@@ -5,526 +5,1029 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ma Médiathèque</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:18px;font-family:Arial,sans-serif;color:white;background:radial-gradient(circle,#29204d,#090914)}
-.container{max-width:1100px;margin:auto}
-h1{text-align:center;color:#d0a5ff}
-h2,h3{color:#d0a5ff}
-.panel{background:#151529;border:1px solid #8055bd;border-radius:15px;padding:20px;margin:18px 0}
-input{width:100%;padding:11px;margin:7px 0 14px;border:1px solid #7955a8;border-radius:7px;background:#24213b;color:white;font-size:15px}
-label{color:#d9c8ef;font-weight:bold}
-button{border:0;padding:11px 15px;margin:5px 3px;border-radius:7px;color:white;background:linear-gradient(90deg,#7038bb,#ad55d7);cursor:pointer}
-button:hover{filter:brightness(1.2)}
-.secondary{background:#51456d}
-.danger{background:#a83252}
-.success{background:#287c58}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:20px 0}
-.page{display:none}
-.page.active{display:block}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.stat{background:#24213b;border:1px solid #8055bd;padding:17px;text-align:center;border-radius:10px}
-.stat strong{display:block;font-size:26px;color:#d0a5ff;margin-top:8px}
-.document,.result{background:#24213b;border:1px solid #604783;border-radius:10px;padding:15px;margin:12px 0;overflow-wrap:anywhere}
-.small{color:#aaa;font-size:13px}
-#message{padding:10px;color:#e8d7ff}
-@media(max-width:600px){body{padding:8px}.panel{padding:13px}}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #171326;
+    color: white;
+}
+
+header {
+    background: #251b40;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 3px solid #9564d9;
+}
+
+header h1 {
+    margin: 0;
+    color: #d7b8ff;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+    background: #201832;
+}
+
+nav button {
+    background: #49316c;
+    color: white;
+    border: none;
+    padding: 11px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+nav button:hover,
+nav button.active {
+    background: #8654c7;
+}
+
+main {
+    max-width: 1000px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.panel {
+    background: #251e39;
+    border: 1px solid #674b91;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #d7b8ff;
+    margin-top: 0;
+}
+
+h3 {
+    color: #c9a5ff;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 15px;
+    border: 1px solid #765ba0;
+    border-radius: 7px;
+    background: #171326;
+    color: white;
+    font-size: 15px;
+}
+
+label {
+    color: #e0d1f4;
+    font-weight: bold;
+}
+
+button {
+    cursor: pointer;
+}
+
+.action {
+    background: #8051bd;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    margin: 4px;
+}
+
+.action:hover {
+    background: #a16bdc;
+}
+
+.secondary {
+    background: #4b4260;
+}
+
+.danger {
+    background: #a43f59;
+}
+
+.success {
+    background: #397c64;
+}
+
+.resultat {
+    background: #302747;
+    border: 1px solid #654b8c;
+    border-radius: 9px;
+    padding: 14px;
+    margin: 12px 0;
+}
+
+.resultat strong {
+    color: #d9baff;
+}
+
+.resultat p {
+    margin: 7px 0;
+}
+
+.document {
+    background: #302747;
+    border: 1px solid #654b8c;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.document h3 {
+    margin-top: 0;
+}
+
+.document small {
+    color: #c4b5d9;
+}
+
+.statistiques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.stat {
+    background: #35284d;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 28px;
+    color: #d8b8ff;
+    margin-top: 8px;
+}
+
+.message {
+    color: #d8b8ff;
+    margin: 12px 0;
+}
+
+.vide {
+    color: #b9accb;
+    text-align: center;
+    padding: 20px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #594574;
+    margin: 20px 0;
+}
+
+footer {
+    text-align: center;
+    color: #a99bbd;
+    padding: 25px;
+}
+
+@media(max-width:600px) {
+    nav button {
+        flex: 1 1 40%;
+    }
+
+    main {
+        padding: 10px;
+    }
+
+    .panel {
+        padding: 15px;
+    }
+}
 </style>
 </head>
-<body>
-<div class="container">
 
-<h1>📚 Ma Médiathèque</h1>
-<p style="text-align:center;color:#aaa">Gérez tous vos documents au même endroit</p>
-<div id="message"></div>
+<body>
+
+<header>
+    <h1>📚 Ma Médiathèque</h1>
+    <p>Rechercher, répertorier et réserver toutes sortes de documents</p>
+</header>
 
 <nav>
-<button onclick="showPage('accueil')">🏠 Accueil</button>
-<button onclick="showPage('ajout')">➕ Ajouter</button>
-<button onclick="showPage('recherche')">🔎 Rechercher</button>
-<button onclick="showPage('catalogue')">📚 Catalogue</button>
-<button onclick="showPage('reservations')">📅 Réservations</button>
-<button onclick="showPage('historique')">📋 Historique</button>
+    <button class="active" onclick="afficherPage('accueil', this)">Accueil</button>
+    <button onclick="afficherPage('ajout', this)">Ajouter</button>
+    <button onclick="afficherPage('recherche', this)">Rechercher</button>
+    <button onclick="afficherPage('catalogue', this)">Catalogue</button>
+    <button onclick="afficherPage('reservations', this)">Réservations</button>
+    <button onclick="afficherPage('historique', this)">Historique</button>
 </nav>
 
+<main>
+
+<!-- ACCUEIL -->
 <section id="accueil" class="page active">
-<div class="panel">
-<h2>📊 Statistiques</h2>
-<div class="stats">
-<div class="stat">Documents<strong id="total">0</strong></div>
-<div class="stat">Disponibles<strong id="available">0</strong></div>
-<div class="stat">Empruntés<strong id="borrowed">0</strong></div>
-<div class="stat">Réservations<strong id="reservationCount">0</strong></div>
-</div>
-</div>
-<div class="panel">
-<h2>Bienvenue dans votre médiathèque !</h2>
-<p>Ajoutez et gérez vos documents avec leur titre, leur code-barres et leur auteur.</p>
-<button onclick="showPage('ajout')">➕ Ajouter un document</button>
-</div>
+    <div class="panel">
+        <h2>Bienvenue dans ta médiathèque !</h2>
+        <p>
+            Tu peux répertorier et rechercher des livres, BD, mangas,
+            magazines, DVD, CD, jeux et bien d'autres documents.
+        </p>
+
+        <div class="statistiques">
+            <div class="stat">
+                Documents
+                <strong id="statTotal">0</strong>
+            </div>
+            <div class="stat">
+                Disponibles
+                <strong id="statDisponibles">0</strong>
+            </div>
+            <div class="stat">
+                Empruntés
+                <strong id="statEmpruntes">0</strong>
+            </div>
+            <div class="stat">
+                Réservations
+                <strong id="statReservations">0</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Comment utiliser le site ?</h2>
+        <p><strong>Ajouter :</strong> enregistrer un document avec son titre, son code-barres et son auteur.</p>
+        <p><strong>Rechercher :</strong> retrouver un document avec une ou plusieurs informations.</p>
+        <p><strong>Catalogue :</strong> consulter tous les documents enregistrés.</p>
+        <p><strong>Réservations :</strong> réserver un document déjà emprunté.</p>
+        <p><strong>Historique :</strong> retrouver les emprunts et les retours.</p>
+    </div>
 </section>
 
+<!-- AJOUT -->
 <section id="ajout" class="page">
+    <div class="panel">
+        <h2>Ajouter un document</h2>
 
-<div class="panel">
-<h2>🌐 Recherche sur Internet</h2>
-<p>Recherche un document avec son titre, son code-barres ou son auteur.</p>
+        <input type="hidden" id="editId">
 
-<label>Titre</label>
-<input id="onlineTitle" placeholder="Titre du document">
+        <label for="titre">Titre</label>
+        <input id="titre" placeholder="Titre du document">
 
-<label>Code-barres</label>
-<input id="onlineBarcode" placeholder="Code-barres">
+        <label for="codeBarre">Code-barres</label>
+        <input id="codeBarre" placeholder="Code-barres">
 
-<label>Auteur</label>
-<input id="onlineAuthor" placeholder="Nom de l'auteur">
+        <label for="auteur">Auteur / créateur</label>
+        <input id="auteur" placeholder="Auteur, réalisateur, artiste...">
 
-<button onclick="searchOnline()">🔎 Rechercher sur Internet</button>
-<button class="secondary" onclick="clearOnline()">Effacer</button>
-<div id="onlineResults"></div>
-</div>
+        <button class="action success" onclick="enregistrerDocument()">Enregistrer</button>
+        <button class="action secondary" onclick="viderFormulaire()">Effacer</button>
 
-<div class="panel" id="formPanel">
-<h2 id="formTitle">➕ Ajouter un document</h2>
-<input type="hidden" id="editId">
+        <p id="messageAjout" class="message"></p>
+    </div>
 
-<label>Titre *</label>
-<input id="title" placeholder="Titre du document">
+    <div class="panel">
+        <h2>🌐 Recherche sur Internet</h2>
+        <p>
+            Recherche un document dans plusieurs catalogues en ligne.
+            Tu peux utiliser une seule information ou plusieurs.
+        </p>
 
-<label>Code-barres</label>
-<input id="barcode" placeholder="Scanner ou saisir le code-barres">
+        <label for="internetTitre">Titre</label>
+        <input id="internetTitre" placeholder="Titre recherché">
 
-<label>Auteur</label>
-<input id="author" placeholder="Nom de l'auteur">
+        <label for="internetCode">Code-barres</label>
+        <input id="internetCode" placeholder="Code-barres ou ISBN">
 
-<button onclick="saveDocument()">💾 Enregistrer</button>
-<button class="secondary" onclick="resetForm()">Annuler</button>
-</div>
+        <label for="internetAuteur">Auteur / créateur</label>
+        <input id="internetAuteur" placeholder="Auteur ou créateur">
+
+        <button class="action" onclick="rechercheInternet()">Rechercher sur Internet</button>
+        <button class="action secondary" onclick="rechercheCodeInternet()">Chercher par code-barres</button>
+
+        <p id="messageInternet" class="message"></p>
+        <div id="resultatsInternet"></div>
+    </div>
 </section>
 
+<!-- RECHERCHE -->
 <section id="recherche" class="page">
-<div class="panel">
-<h2>🔎 Rechercher dans la médiathèque</h2>
-<p>Tu peux rechercher avec une seule information.</p>
+    <div class="panel">
+        <h2>Rechercher dans ma médiathèque</h2>
+        <p>Remplis au moins un champ. Tu peux aussi en remplir plusieurs.</p>
 
-<label>Titre</label>
-<input id="searchTitle" placeholder="Titre du document" oninput="displaySearch()">
+        <label for="rechercheTitre">Titre</label>
+        <input id="rechercheTitre" placeholder="Rechercher par titre">
 
-<label>Code-barres</label>
-<input id="searchBarcode" placeholder="Code-barres" oninput="displaySearch()">
+        <label for="rechercheCode">Code-barres</label>
+        <input id="rechercheCode" placeholder="Rechercher par code-barres">
 
-<label>Auteur</label>
-<input id="searchAuthor" placeholder="Auteur" oninput="displaySearch()">
+        <label for="rechercheAuteur">Auteur / créateur</label>
+        <input id="rechercheAuteur" placeholder="Rechercher par auteur">
 
-<div id="searchResults"></div>
-</div>
+        <button class="action" onclick="rechercherLocal()">Rechercher</button>
+        <button class="action secondary" onclick="effacerRecherche()">Effacer</button>
+    </div>
+
+    <div id="resultatsRecherche"></div>
 </section>
 
+<!-- CATALOGUE -->
 <section id="catalogue" class="page">
-<div class="panel">
-<h2>📚 Mon catalogue</h2>
-<input id="catalogSearch" placeholder="Titre, code-barres ou auteur..." oninput="displayCatalogue()">
-<div id="catalogueList"></div>
-</div>
+    <div class="panel">
+        <h2>Mon catalogue</h2>
+        <p>Tous les documents enregistrés dans ta médiathèque.</p>
+        <input id="filtreCatalogue" placeholder="Filtrer le catalogue..." oninput="afficherCatalogue()">
+        <div id="listeCatalogue"></div>
+    </div>
 </section>
 
+<!-- RESERVATIONS -->
 <section id="reservations" class="page">
-<div class="panel">
-<h2>📅 Réservations</h2>
-<div id="reservationList"></div>
-</div>
+    <div class="panel">
+        <h2>Réservations</h2>
+        <p>
+            Tu peux réserver un document même s'il est actuellement
+            emprunté par un autre utilisateur.
+        </p>
+        <div id="listeReservations"></div>
+    </div>
 </section>
 
+<!-- HISTORIQUE -->
 <section id="historique" class="page">
-<div class="panel">
-<h2>📋 Historique</h2>
-<div id="historyList"></div>
-</div>
+    <div class="panel">
+        <h2>Historique</h2>
+        <div id="listeHistorique"></div>
+    </div>
 </section>
 
-</div>
+</main>
+
+<footer>
+    Ma Médiathèque — Gestion de documents
+</footer>
 
 <script>
-let documents=JSON.parse(localStorage.getItem("mesDocuments")||"[]");
-let history=JSON.parse(localStorage.getItem("historiqueDocuments")||"[]");
+const CLE_DOCUMENTS = "maMediathequeDocuments";
+const CLE_HISTORIQUE = "maMediathequeHistorique";
 
-documents=documents.map(d=>({
-...d,
-title:d.title||"",
-barcode:d.barcode||"",
-author:d.author||"",
-reservations:d.reservations||[],
-borrowed:d.borrowed||false,
-borrower:d.borrower||"",
-borrowDate:d.borrowDate||""
-}));
+let documents = JSON.parse(localStorage.getItem(CLE_DOCUMENTS) || "[]");
+let historique = JSON.parse(localStorage.getItem(CLE_HISTORIQUE) || "[]");
 
-function saveData(){
-localStorage.setItem("mesDocuments",JSON.stringify(documents));
-localStorage.setItem("historiqueDocuments",JSON.stringify(history));
-updateStats();
-displayCatalogue();
-displaySearch();
-displayReservations();
-displayHistory();
+function sauvegarder() {
+    localStorage.setItem(CLE_DOCUMENTS, JSON.stringify(documents));
+    localStorage.setItem(CLE_HISTORIQUE, JSON.stringify(historique));
+    actualiser();
 }
 
-function showMessage(text){
-const box=document.getElementById("message");
-box.textContent=text;
-setTimeout(()=>{if(box.textContent===text)box.textContent=""},3500);
+function afficherPage(id, bouton) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+
+    document.getElementById(id).classList.add("active");
+    bouton.classList.add("active");
+
+    actualiser();
 }
 
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-window.scrollTo({top:0,behavior:"smooth"});
-if(id==="catalogue")displayCatalogue();
-if(id==="recherche")displaySearch();
-if(id==="reservations")displayReservations();
-if(id==="historique")displayHistory();
+function normaliser(texte) {
+    return String(texte || "").trim().toLocaleLowerCase("fr");
 }
 
-function updateStats(){
-document.getElementById("total").textContent=documents.length;
-document.getElementById("available").textContent=documents.filter(d=>!d.borrowed).length;
-document.getElementById("borrowed").textContent=documents.filter(d=>d.borrowed).length;
-document.getElementById("reservationCount").textContent=documents.reduce((n,d)=>n+d.reservations.length,0);
+function echapper(texte) {
+    return String(texte || "").replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[caractere]);
 }
 
-function saveDocument(){
-const id=document.getElementById("editId").value;
-const title=document.getElementById("title").value.trim();
-if(!title){alert("Le titre est obligatoire.");return;}
+function enregistrerDocument() {
+    const titre = document.getElementById("titre").value.trim();
+    const code = document.getElementById("codeBarre").value.trim();
+    const auteur = document.getElementById("auteur").value.trim();
+    const editId = document.getElementById("editId").value;
 
-const old=id?documents.find(d=>d.id===Number(id)):null;
-const doc={
-id:id?Number(id):Date.now(),
-title,
-barcode:document.getElementById("barcode").value.trim(),
-author:document.getElementById("author").value.trim(),
-borrowed:old?old.borrowed:false,
-borrower:old?old.borrower:"",
-borrowDate:old?old.borrowDate:"",
-reservations:old?old.reservations:[]
-};
+    if (!titre && !code && !auteur) {
+        document.getElementById("messageAjout").textContent =
+            "Renseigne au moins une information.";
+        return;
+    }
 
-if(id){
-documents=documents.map(d=>d.id===Number(id)?doc:d);
-showMessage("Document modifié !");
-}else{
-documents.push(doc);
-showMessage("Document ajouté !");
-}
-resetForm();
-saveData();
-}
+    if (editId) {
+        const documentModifie = documents.find(d => d.id === editId);
 
-function resetForm(){
-document.getElementById("editId").value="";
-document.getElementById("formTitle").textContent="➕ Ajouter un document";
-["title","barcode","author"].forEach(id=>document.getElementById(id).value="");
-}
+        if (documentModifie) {
+            documentModifie.titre = titre;
+            documentModifie.code = code;
+            documentModifie.auteur = auteur;
+        }
 
-function editDocument(id){
-const d=documents.find(x=>x.id===id);
-if(!d)return;
-document.getElementById("editId").value=d.id;
-document.getElementById("formTitle").textContent="✏️ Modifier le document";
-document.getElementById("title").value=d.title;
-document.getElementById("barcode").value=d.barcode;
-document.getElementById("author").value=d.author;
-showPage("ajout");
-document.getElementById("formPanel").scrollIntoView({behavior:"smooth"});
+        document.getElementById("messageAjout").textContent =
+            "Document modifié !";
+    } else {
+        documents.push({
+            id: creerId(),
+            titre,
+            code,
+            auteur,
+            emprunte: false,
+            empruntePar: "",
+            dateEmprunt: "",
+            reservations: []
+        });
+
+        document.getElementById("messageAjout").textContent =
+            "Document enregistré !";
+    }
+
+    viderFormulaire(false);
+    sauvegarder();
 }
 
-function deleteDocument(id){
-if(!confirm("Supprimer ce document ?"))return;
-documents=documents.filter(d=>d.id!==id);
-saveData();
-showMessage("Document supprimé.");
+function creerId() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2);
 }
 
-function borrowDocument(id){
-const d=documents.find(x=>x.id===id);
-if(!d||d.borrowed)return;
+function viderFormulaire(effacerMessage = true) {
+    document.getElementById("editId").value = "";
+    document.getElementById("titre").value = "";
+    document.getElementById("codeBarre").value = "";
+    document.getElementById("auteur").value = "";
 
-if(d.reservations.length){
-const first=d.reservations[0];
-if(!confirm("Ce document est réservé par "+first.name+". Confirmer son emprunt ?"))return;
-d.reservations.shift();
-d.borrower=first.name;
-}else{
-const name=prompt("Nom de la personne qui emprunte :");
-if(!name||!name.trim())return;
-d.borrower=name.trim();
+    if (effacerMessage) {
+        document.getElementById("messageAjout").textContent = "";
+    }
 }
 
-d.borrowed=true;
-d.borrowDate=new Date().toLocaleDateString("fr-FR");
-history.unshift({title:d.title,borrower:d.borrower,action:"Emprunt",date:d.borrowDate});
-saveData();
-showMessage("Emprunt enregistré !");
+function modifierDocument(id) {
+    const doc = documents.find(d => d.id === id);
+    if (!doc) return;
+
+    document.getElementById("editId").value = doc.id;
+    document.getElementById("titre").value = doc.titre || "";
+    document.getElementById("codeBarre").value = doc.code || "";
+    document.getElementById("auteur").value = doc.auteur || "";
+
+    afficherPageParId("ajout");
+    window.scrollTo(0, 0);
 }
 
-function returnDocument(id){
-const d=documents.find(x=>x.id===id);
-if(!d||!d.borrowed)return;
-history.unshift({
-title:d.title,borrower:d.borrower,
-action:"Retour",date:new Date().toLocaleDateString("fr-FR")
-});
-d.borrowed=false;
-d.borrower="";
-d.borrowDate="";
-saveData();
-showMessage(d.reservations.length?"Document rendu ! Une réservation est en attente.":"Document rendu !");
+function afficherPageParId(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    const boutons = document.querySelectorAll("nav button");
+    const index = ["accueil", "ajout", "recherche", "catalogue", "reservations", "historique"].indexOf(id);
+    if (index >= 0) boutons[index].classList.add("active");
 }
 
-function reserveDocument(id){
-const d=documents.find(x=>x.id===id);
-if(!d||!d.borrowed)return;
-const name=prompt("Nom de la personne qui réserve :");
-if(!name||!name.trim())return;
-if(d.reservations.some(r=>r.name.toLowerCase()===name.trim().toLowerCase())){
-alert("Cette personne a déjà réservé ce document.");
-return;
-}
-d.reservations.push({name:name.trim(),date:new Date().toLocaleDateString("fr-FR")});
-history.unshift({title:d.title,borrower:name.trim(),action:"Réservation",date:new Date().toLocaleDateString("fr-FR")});
-saveData();
-showMessage("Réservation enregistrée !");
-}
+function supprimerDocument(id) {
+    const doc = documents.find(d => d.id === id);
+    if (!doc) return;
 
-function cancelReservation(id,index){
-const d=documents.find(x=>x.id===id);
-if(!d)return;
-if(!confirm("Annuler cette réservation ?"))return;
-d.reservations.splice(index,1);
-saveData();
+    if (!confirm("Supprimer ce document du catalogue ?")) return;
+
+    documents = documents.filter(d => d.id !== id);
+
+    historique.push({
+        date: new Date().toLocaleString("fr-FR"),
+        action: "Suppression",
+        titre: doc.titre || "Document sans titre"
+    });
+
+    sauvegarder();
 }
 
-function makeCard(d){
-const div=document.createElement("div");
-div.className="document";
-const h=document.createElement("h3");
-h.textContent=d.title;
-div.appendChild(h);
+function emprunterDocument(id) {
+    const doc = documents.find(d => d.id === id);
+    if (!doc || doc.emprunte) return;
 
-[
-["Code-barres",d.barcode],
-["Auteur",d.author]
-].forEach(([label,value])=>{
-if(value){
-const p=document.createElement("p");
-p.textContent=label+" : "+value;
-div.appendChild(p);
-}
-});
+    const personne = prompt("Nom de la personne qui emprunte ce document :");
+    if (!personne || !personne.trim()) return;
 
-const status=document.createElement("p");
-status.textContent=d.borrowed?"🔴 Emprunté par "+d.borrower:"🟢 Disponible";
-div.appendChild(status);
+    doc.emprunte = true;
+    doc.empruntePar = personne.trim();
+    doc.dateEmprunt = new Date().toLocaleString("fr-FR");
 
-if(d.borrowed){
-const b=document.createElement("button");
-b.className="success";
-b.textContent="↩ Rendre";
-b.onclick=()=>returnDocument(d.id);
-div.appendChild(b);
+    historique.push({
+        date: doc.dateEmprunt,
+        action: "Emprunt",
+        titre: doc.titre || "Document sans titre",
+        personne: doc.empruntePar
+    });
 
-const reserve=document.createElement("button");
-reserve.textContent="📅 Réserver";
-reserve.onclick=()=>reserveDocument(d.id);
-div.appendChild(reserve);
-}else{
-const b=document.createElement("button");
-b.textContent="📤 Emprunter";
-b.onclick=()=>borrowDocument(d.id);
-div.appendChild(b);
-if(d.reservations.length){
-const p=document.createElement("p");
-p.textContent="Réservé par : "+d.reservations[0].name;
-div.appendChild(p);
-}
+    sauvegarder();
 }
 
-const edit=document.createElement("button");
-edit.className="secondary";
-edit.textContent="✏️ Modifier";
-edit.onclick=()=>editDocument(d.id);
-div.appendChild(edit);
+function retournerDocument(id) {
+    const doc = documents.find(d => d.id === id);
+    if (!doc || !doc.emprunte) return;
 
-const del=document.createElement("button");
-del.className="danger";
-del.textContent="🗑 Supprimer";
-del.onclick=()=>deleteDocument(d.id);
-div.appendChild(del);
-return div;
+    const ancienEmprunteur = doc.empruntePar;
+
+    historique.push({
+        date: new Date().toLocaleString("fr-FR"),
+        action: "Retour",
+        titre: doc.titre || "Document sans titre",
+        personne: ancienEmprunteur
+    });
+
+    doc.emprunte = false;
+    doc.empruntePar = "";
+    doc.dateEmprunt = "";
+
+    if (doc.reservations.length > 0) {
+        const prochaine = doc.reservations[0];
+        alert("Ce document est réservé par " + prochaine.nom +
+              ". Il est maintenant disponible pour cette personne.");
+        prochaine.statut = "Disponible pour retrait";
+    }
+
+    sauvegarder();
 }
 
-function displayCatalogue(){
-const list=document.getElementById("catalogueList");
-const q=document.getElementById("catalogSearch").value.toLowerCase().trim();
-list.innerHTML="";
-const found=documents.filter(d=>(d.title+" "+d.barcode+" "+d.author).toLowerCase().includes(q));
-if(!found.length){list.textContent="Aucun document trouvé.";return;}
-found.forEach(d=>list.appendChild(makeCard(d)));
+function reserverDocument(id) {
+    const doc = documents.find(d => d.id === id);
+    if (!doc) return;
+
+    if (!doc.emprunte) {
+        alert("Ce document est disponible. Tu peux l'emprunter directement.");
+        return;
+    }
+
+    const nom = prompt("Nom de la personne qui souhaite réserver :");
+    if (!nom || !nom.trim()) return;
+
+    if (doc.reservations.some(r => normaliser(r.nom) === normaliser(nom))) {
+        alert("Cette personne a déjà réservé ce document.");
+        return;
+    }
+
+    doc.reservations.push({
+        id: creerId(),
+        nom: nom.trim(),
+        date: new Date().toLocaleString("fr-FR"),
+        statut: "En attente"
+    });
+
+    historique.push({
+        date: new Date().toLocaleString("fr-FR"),
+        action: "Réservation",
+        titre: doc.titre || "Document sans titre",
+        personne: nom.trim()
+    });
+
+    sauvegarder();
+    alert("Réservation enregistrée !");
 }
 
-function displaySearch(){
-const list=document.getElementById("searchResults");
-list.innerHTML="";
-const title=document.getElementById("searchTitle").value.toLowerCase().trim();
-const barcode=document.getElementById("searchBarcode").value.toLowerCase().trim();
-const author=document.getElementById("searchAuthor").value.toLowerCase().trim();
+function annulerReservation(documentId, reservationId) {
+    const doc = documents.find(d => d.id === documentId);
+    if (!doc) return;
 
-if(!title&&!barcode&&!author){
-list.textContent="Saisis au moins une information.";
-return;
+    doc.reservations = doc.reservations.filter(r => r.id !== reservationId);
+
+    if (doc.reservations.length > 0 && !doc.emprunte) {
+        doc.reservations[0].statut = "Disponible pour retrait";
+    }
+
+    sauvegarder();
 }
 
-const found=documents.filter(d=>
-(!title||d.title.toLowerCase().includes(title))&&
-(!barcode||d.barcode.toLowerCase().includes(barcode))&&
-(!author||d.author.toLowerCase().includes(author))
-);
+function terminerReservation(documentId, reservationId) {
+    const doc = documents.find(d => d.id === documentId);
+    if (!doc) return;
 
-if(!found.length){list.textContent="Aucun document correspondant.";return;}
-found.forEach(d=>list.appendChild(makeCard(d)));
+    const reservation = doc.reservations.find(r => r.id === reservationId);
+    if (!reservation) return;
+
+    if (doc.emprunte) {
+        alert("Le document doit d'abord être retourné.");
+        return;
+    }
+
+    if (doc.reservations[0].id !== reservationId) {
+        alert("Cette réservation n'est pas la première dans la file d'attente.");
+        return;
+    }
+
+    doc.reservations.shift();
+
+    historique.push({
+        date: new Date().toLocaleString("fr-FR"),
+        action: "Réservation récupérée",
+        titre: doc.titre || "Document sans titre",
+        personne: reservation.nom
+    });
+
+    sauvegarder();
 }
 
-function displayReservations(){
-const list=document.getElementById("reservationList");
-list.innerHTML="";
-let count=0;
-documents.forEach(d=>{
-d.reservations.forEach((r,index)=>{
-count++;
-const div=document.createElement("div");
-div.className="result";
-const p=document.createElement("p");
-p.textContent=d.title+" — Réservé par "+r.name+" — Position "+(index+1);
-div.appendChild(p);
-if(!d.borrowed&&index===0){
-const ready=document.createElement("p");
-ready.textContent="🟢 Document disponible : réservation prioritaire.";
-div.appendChild(ready);
-}
-const b=document.createElement("button");
-b.className="danger";
-b.textContent="Annuler";
-b.onclick=()=>cancelReservation(d.id,index);
-div.appendChild(b);
-list.appendChild(div);
-});
-});
-if(!count)list.textContent="Aucune réservation.";
+function carteDocument(doc) {
+    const reservations = doc.reservations || [];
+
+    let statut = doc.emprunte
+        ? "Emprunté par " + echapper(doc.empruntePar)
+        : "Disponible";
+
+    if (!doc.emprunte && reservations.length > 0) {
+        statut += " — réservé pour " + echapper(reservations[0].nom);
+    }
+
+    return `
+    <div class="document">
+        <h3>${echapper(doc.titre || "Sans titre")}</h3>
+        <p><strong>Code-barres :</strong> ${echapper(doc.code || "Non renseigné")}</p>
+        <p><strong>Auteur / créateur :</strong> ${echapper(doc.auteur || "Non renseigné")}</p>
+        <p><strong>Statut :</strong> ${statut}</p>
+        <p><strong>Réservations :</strong> ${reservations.length}</p>
+
+        ${doc.emprunte
+            ? `<button class="action success" onclick="retournerDocument('${doc.id}')">Retourner</button>
+               <button class="action" onclick="reserverDocument('${doc.id}')">Réserver</button>`
+            : `<button class="action success" onclick="emprunterDocument('${doc.id}')">Emprunter</button>`
+        }
+
+        <button class="action secondary" onclick="modifierDocument('${doc.id}')">Modifier</button>
+        <button class="action danger" onclick="supprimerDocument('${doc.id}')">Supprimer</button>
+    </div>`;
 }
 
-function displayHistory(){
-const list=document.getElementById("historyList");
-list.innerHTML="";
-if(!history.length){list.textContent="Aucun historique.";return;}
-history.forEach(item=>{
-const div=document.createElement("div");
-div.className="result";
-div.textContent=item.action+" : "+item.title+" — "+item.borrower+" — "+item.date;
-list.appendChild(div);
-});
+function afficherCatalogue() {
+    const filtre = normaliser(document.getElementById("filtreCatalogue").value);
+
+    const resultat = documents.filter(doc => {
+        const texte = normaliser(
+            (doc.titre || "") + " " +
+            (doc.code || "") + " " +
+            (doc.auteur || "")
+        );
+        return texte.includes(filtre);
+    });
+
+    const zone = document.getElementById("listeCatalogue");
+
+    zone.innerHTML = resultat.length
+        ? resultat.map(carteDocument).join("")
+        : `<p class="vide">Aucun document trouvé.</p>`;
+}
+
+function rechercherLocal() {
+    const titre = normaliser(document.getElementById("rechercheTitre").value);
+    const code = normaliser(document.getElementById("rechercheCode").value);
+    const auteur = normaliser(document.getElementById("rechercheAuteur").value);
+
+    if (!titre && !code && !auteur) {
+        alert("Renseigne au moins une information pour rechercher.");
+        return;
+    }
+
+    const resultat = documents.filter(doc => {
+        return (!titre || normaliser(doc.titre).includes(titre)) &&
+               (!code || normaliser(doc.code).includes(code)) &&
+               (!auteur || normaliser(doc.auteur).includes(auteur));
+    });
+
+    document.getElementById("resultatsRecherche").innerHTML =
+        resultat.length
+            ? resultat.map(carteDocument).join("")
+            : `<div class="panel vide">Aucun document ne correspond à cette recherche.</div>`;
+}
+
+function effacerRecherche() {
+    document.getElementById("rechercheTitre").value = "";
+    document.getElementById("rechercheCode").value = "";
+    document.getElementById("rechercheAuteur").value = "";
+    document.getElementById("resultatsRecherche").innerHTML = "";
+}
+
+function afficherReservations() {
+    const zone = document.getElementById("listeReservations");
+    let html = "";
+
+    documents.forEach(doc => {
+        (doc.reservations || []).forEach((r, index) => {
+            html += `
+            <div class="document">
+                <h3>${echapper(doc.titre || "Sans titre")}</h3>
+                <p><strong>Personne :</strong> ${echapper(r.nom)}</p>
+                <p><strong>Date :</strong> ${echapper(r.date)}</p>
+                <p><strong>Position :</strong> ${index + 1}</p>
+                <p><strong>Statut :</strong> ${echapper(r.statut)}</p>
+                ${!doc.emprunte && index === 0
+                    ? `<button class="action success" onclick="terminerReservation('${doc.id}','${r.id}')">Réservation récupérée</button>`
+                    : ""}
+                <button class="action danger" onclick="annulerReservation('${doc.id}','${r.id}')">Annuler</button>
+            </div>`;
+        });
+    });
+
+    zone.innerHTML = html || `<p class="vide">Aucune réservation pour le moment.</p>`;
+}
+
+function afficherHistorique() {
+    const zone = document.getElementById("listeHistorique");
+
+    if (!historique.length) {
+        zone.innerHTML = `<p class="vide">Aucun historique pour le moment.</p>`;
+        return;
+    }
+
+    zone.innerHTML = [...historique].reverse().map(h => `
+        <div class="resultat">
+            <strong>${echapper(h.action)}</strong>
+            <p>${echapper(h.titre)}</p>
+            <p>${h.personne ? "Personne : " + echapper(h.personne) : ""}</p>
+            <small>${echapper(h.date)}</small>
+        </div>
+    `).join("");
+}
+
+function actualiser() {
+    document.getElementById("statTotal").textContent = documents.length;
+
+    document.getElementById("statDisponibles").textContent =
+        documents.filter(d => !d.emprunte).length;
+
+    document.getElementById("statEmpruntes").textContent =
+        documents.filter(d => d.emprunte).length;
+
+    document.getElementById("statReservations").textContent =
+        documents.reduce((total, d) => total + (d.reservations || []).length, 0);
+
+    afficherCatalogue();
+    afficherReservations();
+    afficherHistorique();
 }
 
 /* RECHERCHE INTERNET */
-async function searchOnline(){
-const title=document.getElementById("onlineTitle").value.trim();
-const barcode=document.getElementById("onlineBarcode").value.trim();
-const author=document.getElementById("onlineAuthor").value.trim();
 
-if(!title&&!barcode&&!author){
-alert("Remplis au moins un champ.");
-return;
+function ajouterParametre(params, cle, valeur) {
+    if (valeur) params.set(cle, valeur);
 }
 
-const results=document.getElementById("onlineResults");
-results.innerHTML="<p>Recherche en cours...</p>";
-
-const queries=[];
-if(title)queries.push("intitle:"+title);
-if(barcode)queries.push("isbn:"+barcode);
-if(author)queries.push("inauthor:"+author);
-
-try{
-const all=new Map();
-for(const q of queries){
-const url="https://www.googleapis.com/books/v1/volumes?q="+encodeURIComponent(q)+"&maxResults=20";
-const response=await fetch(url);
-if(!response.ok)continue;
-const data=await response.json();
-(data.items||[]).forEach(item=>all.set(item.id,item));
+function nettoyerCode(code) {
+    return String(code || "").replace(/[\s-]/g, "");
 }
 
-results.innerHTML="";
-const found=Array.from(all.values());
+function resultatsUniquement(resultats) {
+    const uniques = new Map();
 
-if(!found.length){
-results.textContent="Aucun résultat trouvé. Tu peux toujours ajouter le document manuellement.";
-return;
+    resultats.forEach(item => {
+        const cle = normaliser(item.titre) + "|" + normaliser(item.auteur);
+        if (!uniques.has(cle)) uniques.set(cle, item);
+    });
+
+    return [...uniques.values()];
 }
 
-const heading=document.createElement("h3");
-heading.textContent=found.length+" résultat(s)";
-results.appendChild(heading);
+function carteResultatInternet(item) {
+    const titre = echapper(item.titre || "");
+    const auteur = echapper(item.auteur || "");
+    const code = echapper(item.code || "");
 
-found.forEach(item=>{
-const info=item.volumeInfo||{};
-const div=document.createElement("div");
-div.className="result";
-
-const h=document.createElement("h3");
-h.textContent=info.title||"Titre inconnu";
-div.appendChild(h);
-
-[
-["Auteur",(info.authors||[]).join(", ")],
-["Code-barres",(info.industryIdentifiers||[]).map(x=>x.identifier).join(", ")]
-].forEach(([label,value])=>{
-if(value){
-const p=document.createElement("p");
-p.textContent=label+" : "+value;
-div.appendChild(p);
-}
-});
-
-const choose=document.createElement("button");
-choose.textContent="✔ Utiliser ces informations";
-choose.onclick=()=>fillForm(info);
-div.appendChild(choose);
-results.appendChild(div);
-});
-
-}catch(error){
-results.textContent="Impossible de contacter le service Internet. Vérifie ta connexion.";
-}
+    return `
+    <div class="resultat">
+        <strong>${titre || "Titre inconnu"}</strong>
+        <p>Auteur / créateur : ${auteur || "Non renseigné"}</p>
+        <p>Code-barres : ${code || "Non renseigné"}</p>
+        <small>Source : ${echapper(item.source || "Internet")}</small>
+        <br>
+        <button class="action success"
+            onclick="utiliserResultat(${JSON.stringify(item).replace(/</g, "\\u003c").replace(/'/g, "\\u0027")})">
+            Utiliser ce résultat
+        </button>
+    </div>`;
 }
 
-function fillForm(info){
-document.getElementById("title").value=info.title||"";
-document.getElementById("author").value=(info.authors||[]).join(", ");
+function utiliserResultat(item) {
+    document.getElementById("titre").value = item.titre || "";
+    document.getElementById("codeBarre").value = item.code || "";
+    document.getElementById("auteur").value = item.auteur || "";
+    document.getElementById("editId").value = "";
 
-const identifiers=info.industryIdentifiers||[];
-const barcode=identifiers.find(x=>x.type==="ISBN_13")||identifiers.find(x=>x.type==="ISBN_10");
-document.getElementById("barcode").value=barcode?barcode.identifier:"";
+    document.getElementById("messageAjout").textContent =
+        "Informations récupérées. Vérifie-les avant d'enregistrer.";
 
-showMessage("Informations récupérées. Vérifie-les avant d'enregistrer.");
-document.getElementById("formPanel").scrollIntoView({behavior:"smooth"});
+    window.scrollTo(0, 0);
 }
 
-function clearOnline(){
-["onlineTitle","onlineBarcode","onlineAuthor"].forEach(id=>document.getElementById(id).value="");
-document.getElementById("onlineResults").innerHTML="";
+async function rechercheInternet() {
+    const titre = document.getElementById("internetTitre").value.trim();
+    const code = nettoyerCode(document.getElementById("internetCode").value);
+    const auteur = document.getElementById("internetAuteur").value.trim();
+
+    if (!titre && !code && !auteur) {
+        alert("Renseigne au moins une information.");
+        return;
+    }
+
+    const zone = document.getElementById("resultatsInternet");
+    const message = document.getElementById("messageInternet");
+
+    zone.innerHTML = "";
+    message.textContent = "Recherche dans plusieurs catalogues Internet...";
+
+    const travaux = [];
+
+    travaux.push(rechercherGoogleBooks(titre, code, auteur));
+    travaux.push(rechercherOpenLibrary(titre, code, auteur));
+    travaux.push(rechercherITunes(titre, auteur));
+    travaux.push(rechercherInternetArchive(titre, auteur));
+
+    const reponses = await Promise.allSettled(travaux);
+    let tous = [];
+
+    reponses.forEach(reponse => {
+        if (reponse.status === "fulfilled") {
+            tous = tous.concat(reponse.value);
+        }
+    });
+
+    tous = resultatsUniquement(tous);
+
+    message.textContent = tous.length
+        ? tous.length + " résultat(s) trouvé(s)."
+        : "Aucun résultat trouvé. Essaie avec une autre information.";
+
+    zone.innerHTML = tous.length
+        ? tous.map(carteResultatInternet).join("")
+        : "";
 }
 
-saveData();
+async function rechercherGoogleBooks(titre, code, auteur) {
+    const termes = [];
+
+    if (titre) termes.push("intitle:" + titre);
+    if (code) termes.push("isbn:" + code);
+    if (auteur) termes.push("inauthor:" + auteur);
+
+    const url = "https://www.googleapis.com/books/v1/volumes?q=" +
+        encodeURIComponent(termes.join(" ")) + "&maxResults=20";
+
+    const response = await fetch(url);
+    if (!response.ok) return [];
+
+    const data = await response.json();
+
+    return (data.items || []).map(item => {
+        const info = item.volumeInfo || {};
+        const identifiants = info.industryIdentifiers || [];
+        const isbn = identifiants.find(x => x.type === "ISBN_13") ||
+                     identifiants.find(x => x.type === "ISBN_10");
+
+        return {
+            titre: info.title || "",
+            auteur: (info.authors || []).join(", "),
+            code: isbn ? isbn.identifier : "",
+            source: "Google Books"
+        };
+    });
+}
+
+async function rechercherOpenLibrary(titre, code, auteur) {
+    let url;
+
+    if (code) {
+        url = "https://openlibrary.org/search.json?isbn=" +
+            encodeURIComponent(code);
+    } else {
+        const params = new URLSearchParams();
+        if (titre) params.set("title", titre);
+        if (auteur) params.set("author", auteur);
+        params.set("limit", "20");
+        url = "https://openlibrary.org/search.json?" + params.toString();
+    }
+
+    const response = await fetch(url);
+    if (!response.ok) return [];
+
+    const data = await response.json();
+
+    return (data.docs || []).map(item => ({
+        titre: item.title || "",
+        auteur: (item.author_name || []).join(", "),
+        code: (item.isbn || [])[0] || "",
+        source: "Open Library"
+    }));
+}
+
+async function rechercherITunes(titre, auteur) {
+    const terme = [titre, auteur].filter(Boolean).join(" ");
+    if (!terme) return [];
+
+    const params = new URLSearchParams({
+        term: terme,
+        media: "all",
+        limit: "25"
+    });
+
+    const response = await fetch(
+        "https://itunes.apple.com/search?" + params.toString()
+    );
+
+    if (!response.ok) return [];
+
+    const data = await response.json();
+
+    return (data.results || []).map(item => ({
+        titre: item.trackName || item.collectionName || item.artistName || "",
+        auteur: item.artistName || "",
+        code: item.upc || "",
+        source: "iTunes"
+    }));
+}
+
+async function rechercherInternetArchive(titre, auteur) {
+    const termes = [];
+
+    if (titre) termes.push("title:" + titre);
+    if (auteur) termes.push("creator:" + auteur);
+
+    const query = termes.join(" AND ");
+
+    const params = new URLSearchParams({
+        q: query,
+        fl: "identifier,title,creator",
+        rows: "20",
+        output: "json"
+    });
+
+    const response = await fetch(
+        "https://archive.org/advancedsearch.php?" + params.toString()
+    );
+
+    if (!response.ok) return [];
+
+    const data = await response.json();
+
+    return (data.response?.docs || []).map(item => ({
+        titre: item.title || "",
+        auteur: Array.isArray(item.creator)
+            ? item.creator.join(", ")
+            : (item.creator || ""),
+        code: item.identifier || "",
+        source: "Internet Archive"
+    }));
+}
+
+async function rechercheCodeInternet() {
+    const code = nettoyerCode(document.getElementById("internetCode").value);
+
+    if (!code) {
+        alert("Entre un code-barres.");
+        return;
+    }
+
+    document.getElementById("messageInternet").textContent =
+        "Recherche du code-barres...";
+
+    document.getElementById("resultatsInternet").innerHTML = "";
+
+    const resultats = [];
+
+    // Les catalogues ISBN peuvent retrouver certains codes de livres.
+    try {
+        const livres = await rechercherOpenLibrary("", code, "");
+        resultats.push(...livres);
+    } catch (e) {}
+
+    try {
+        const livres = await rechercherGoogleBooks("", code, "");
+        resultats.push(...livres);
+    } catch (e) {}
+
+    const uniques = resultatsUniquement(resultats);
+
+    document.getElementById("messageInternet").textContent =
+        uniques.length
+            ? uniques.length + " résultat(s) trouvé(s)."
+            : "Aucun résultat trouvé pour ce code-barres dans ces catalogues.";
+
+    document.getElementById("resultatsInternet").innerHTML =
+        uniques.map(carteResultatInternet).join("");
+}
+
+actualiser();
 </script>
+
 </body>
 </html>
